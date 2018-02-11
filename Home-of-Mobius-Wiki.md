@@ -1,6 +1,6 @@
 # Installation guide as following
 
-- [Mobius_v2.0.0_EN_Windows](https://github.com/IoTKETI/Mobius.wiki.git)
+- [Mobius_v2.0.0_EN_Windows](https://github.com/IoTKETI/Mobius/wiki/Mobius_v2.0.0_EN_Windows)
 - Mobius_v2.0.0_EN_Linux
 
 - Mobius_v2.0.0_KR_Windows
