@@ -9,7 +9,7 @@
 # Mobius
 oneM2M IoT Server Platform
 
-## Version
+## Current Version
 2.1.0
 
 ## Introduction
