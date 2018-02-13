@@ -1,6 +1,6 @@
 ## Collaborators
 </br>
-Jaeho Kim
-Il Yeup Ahn
-Jinnam
-Jaehyun
+### KETI
+- Jaeho Kim (Team Manager)
+- Il Yeup Ahn (R&D Manager)
+- Jaehyun Lim
