@@ -57,4 +57,33 @@ Mobius enables IoT devices to communicate with MQTT server through MQTT protocol
 
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36194724-3f2b25ee-11ae-11e8-8587-736ac4b9e38a.png"></br>
 
+Windows mosquitto can only be downloaded and installed from the homepage, but in Linux, mosquitto and mosquitto-clients must be installed separately. It is installed through the command </br>
+
+`sudo apt-get install mosquitto` </br>
+
+and </br>
+ 
+`sudo apt-get install mosquitto-clients`. </br>
+
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36194895-dad4d42c-11ae-11e8-9567-7ee164f53e42.png"></br>
+
+Check the installed version of mosquito through the "mosquitto -v" command. </br>
+
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36194897-dc86cfc8-11ae-11e8-9e25-7ac45377511e.png"></br>
+
+After installed Mosquitto broker, we can test whether the Mosquitto broker works properly or not as follows: </br>
+
+Step -1: Subscription test </br>
+
+Open the Terminal Command and input command as below </br>
+
+`mosquitto_sub -h localhost -t /mytopic/1` </br>
+
+Step -2: Notification test </br>
+
+Open the Terminal Command and input command as below </br>
+
+`mosquitto_pub -h localhost -t /mytopic/1 -m "Hello MQTT test"` </br>
+
+
 
