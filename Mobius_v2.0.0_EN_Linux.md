@@ -34,4 +34,4 @@ And type </br>
 
 The root password will be displayed when you proceed the installation. This password is necessary for interworking with Mobius in the future, so you must remember to set the password.
 
-<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193807-993dc4dc-11aa-11e8-83f2-2f225a81bde2.png"></br>
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36194066-ac571324-11ab-11e8-9de1-3be1b799968d.png"></br>
