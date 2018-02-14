@@ -22,3 +22,16 @@ command because Ubuntu version 16.04 or later is done without installing any add
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193578-c1edb17c-11a9-11e8-9ea6-40538828e780.png"></br>
 
 The downloaded deb file is installed by using "dpkg" command. For the next step, select MySQL Server (mysql-5.7) in the Select MySQL Version screen, then select Apply to proceed.
+
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193807-993dc4dc-11aa-11e8-83f2-2f225a81bde2.png"></br>
+
+Updating the installation package list can be done by typing command bleow. </br>
+
+`sudo apt-get update` </br>
+
+And type </br> 
+`sudo apt-get install mysql-server`. </br>
+
+The root password will be displayed when you proceed the installation. This password is necessary for interworking with Mobius in the future, so you must remember to set the password.
+
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193807-993dc4dc-11aa-11e8-83f2-2f225a81bde2.png"></br>
