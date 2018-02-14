@@ -1,11 +1,11 @@
 # Installation Guide for Mobius_v2.0.0 with Linux (English)
 # 1. Pre-requisites Installation (Linux)
 ## 1.1. MySQL Installation </br>
-<img width="500" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193022-80cc8666-11a7-11e8-9f84-df67a645b6b7.png"></br>
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193022-80cc8666-11a7-11e8-9f84-df67a645b6b7.png"></br>
 
 Mobius server platform stores the data uploaded from devices into MySQL database. MySQL is an open source RDBMS and the installation procedures are introduced as follows:
 
-<img width="500" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193173-2a19867e-11a8-11e8-9964-ae686be9e704.png"></br>
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193173-2a19867e-11a8-11e8-9964-ae686be9e704.png"></br>
 
 Different versions of MySQL are provided for downloading at below link: </br>
 
@@ -30,8 +30,23 @@ Updating the installation package list can be done by typing command bleow. </br
 `sudo apt-get update` </br>
 
 And type </br> 
+
 `sudo apt-get install mysql-server`. </br>
 
 The root password will be displayed when you proceed the installation. This password is necessary for interworking with Mobius in the future, so you must remember to set the password.
 
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36194066-ac571324-11ab-11e8-9de1-3be1b799968d.png"></br>
+
+You can check whether the version of MySQL installed is version 5.7 or not by using "mysql -version" command. </br>
+  
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36194317-80072b64-11ac-11e8-95dd-774473077022.png"></br>
+
+MySQL will run automatically when the installation is complete. However, you can check the execution of MySQL by typing the command </br>
+
+`sudo service mysql status`. </br>
+
+By this, we have installed MySQL successfully and then we have to configure the MySQL in terms of creation of a database for Mobius. In OCEAN alliance website download page, the MySQL database file can be downloaded to use. How to download and import the file will be explained later.
+
+
+
+
