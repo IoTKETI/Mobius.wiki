@@ -1,6 +1,6 @@
 # Installation Guide for Mobius_v2.0.0 with Linux (English)
 # 1. Pre-requisites Installation (Linux)
-## 1.1 MySQL Installation </br>
+## 1.1. MySQL Installation </br>
 <img width="500" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193022-80cc8666-11a7-11e8-9f84-df67a645b6b7.png"></br>
 
 Mobius server platform stores the data uploaded from devices into MySQL database. MySQL is an open source RDBMS and the installation procedures are introduced as follows:
@@ -18,3 +18,7 @@ MySQL 5.7 version can be installed with </br>
 command because Ubuntu version 16.04 or later is done without installing any additional package. Version 14.04 of Ubuntu requires that you download the deb file directly from the server and add it to the package installation list for MySQL 5.7 installation. The download will proceed through </br>
 
 `wget http://dev.mysql.com/get/mysql-apt-config_0.6.0-1_all.deb`. </br>
+
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193578-c1edb17c-11a9-11e8-9ea6-40538828e780.png"></br>
+
+The downloaded deb file is installed by using "dpkg" command. For the next step, select MySQL Server (mysql-5.7) in the Select MySQL Version screen, then select Apply to proceed.
