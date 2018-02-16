@@ -25,7 +25,7 @@ The downloaded deb file is installed by using "dpkg" command. For the next step,
 
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193807-993dc4dc-11aa-11e8-83f2-2f225a81bde2.png"></br>
 
-Updating the installation package list can be done by typing command bleow. </br>
+Updating the installation package list can be done by typing command below. </br>
 
 `sudo apt-get update` </br>
 
@@ -85,5 +85,28 @@ Open the Terminal Command and input command as below </br>
 
 `mosquitto_pub -h localhost -t /mytopic/1 -m "Hello MQTT test"` </br>
 
+## 1.3. Node JS Installation </br>
+Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. In contrast to multi-thread based servers, node.js operates on a single thread using non-blocking I/O calls and it allows to support tens of thousands of concurrent connections. With node.js, users don’t need to worry about the dead-locking of processes because almost no function in node.js directly performs I/O. So there is no locking problem at all and therefore, scalable systems can be reasonably developed through node.js. </br>
 
+Node.js was originally written by developer Ryan Dahl in 2009 and distributed as an open source. Currently a diverse of modules developed from contributors are included such as covering file system I/O, networking, binary data (buffers), cryptography and data streams.  </br>
+
+<img width="600" alt="2018-02-16 16:09" src="https://user-images.githubusercontent.com/29790334/36297008-bfd537b2-1333-11e8-8ece-2c17ced27540.png"></br>
+
+It is possible to install v6.x version through command below </br>
+
+`sudo apt-get install nodejs`, </br>
+ 
+but we will install v8.x version here. Users of Ubuntu OS 16.04 version can proceed as shown in Figure 21. Since Ubuntu OS14.04 users cannot install Node.js v8.x directly from the package, the latest v8 LTS provided from the Node source homepage adds the apt repository through the command </br>
+
+`curl –sL https://deb.nodesource.con/setup_8.x | sudo -E bash –`. </br>
+
+<img width="600" alt="2018-02-16 16:09" src="https://user-images.githubusercontent.com/29790334/36297200-be4d2dcc-1334-11e8-9a99-e65c4749ac51.png"></br>
+
+When the apt repository is complete, it is installed via the command. </br> 
+
+`sudo apt-get install -y nodejs` </br>
+
+<img width="600" alt="2018-02-16 16:09" src="https://user-images.githubusercontent.com/29790334/36297203-c0d5efde-1334-11e8-84c7-b800f71598d5.png"></br>
+
+The last version of Node.js installed is checked thought the "node -v" command. </br>
 
