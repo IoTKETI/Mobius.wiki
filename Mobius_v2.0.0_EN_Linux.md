@@ -1,6 +1,6 @@
-# Installation Guide for Mobius_v2.0.0 with Linux (English)
-# 1. Pre-requisites Installation (Linux)
-## 1.1. MySQL Installation </br>
+*Installation Guide for Mobius_v2.0.0 with Linux (English)*
+# Pre-requisites Installation (Linux)
+## MySQL Installation </br>
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193022-80cc8666-11a7-11e8-9f84-df67a645b6b7.png"></br>
 
 Mobius server platform stores the data uploaded from devices into MySQL database. MySQL is an open source RDBMS and the installation procedures are introduced as follows:
@@ -47,7 +47,7 @@ MySQL will run automatically when the installation is complete. However, you can
 
 By this, we have installed MySQL successfully and then we have to configure the MySQL in terms of creation of a database for Mobius. In *OCEAN alliance* website download page, the MySQL database file can be downloaded to use. How to download and import the file will be explained later. </br>
 
-## 1.2. MQTT Server Installation </br>
+## MQTT Server Installation </br>
 
 Mobius enables IoT devices to communicate with MQTT server through MQTT protocol. To use this function, an MQTT broker needs to be installed. We recommend using open source MQTT broker Mosquitto server. Note: MQTT protocol can optionally support, if users are not implement MQTT functionalities, “installation of MQTT server” step can be ignored. In addition, the installation process requires installing the version of MQTT supported by Linux.
 
@@ -85,7 +85,7 @@ Open the Terminal Command and input command as below </br>
 
 `mosquitto_pub -h localhost -t /mytopic/1 -m "Hello MQTT test"` </br>
 
-## 1.3. Node JS Installation </br>
+## Node JS Installation </br>
 Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. In contrast to multi-thread based servers, node.js operates on a single thread using non-blocking I/O calls and it allows to support tens of thousands of concurrent connections. With node.js, users don’t need to worry about the dead-locking of processes because almost no function in node.js directly performs I/O. So there is no locking problem at all and therefore, scalable systems can be reasonably developed through node.js. </br>
 
 Node.js was originally written by developer Ryan Dahl in 2009 and distributed as an open source. Currently a diverse of modules developed from contributors are included such as covering file system I/O, networking, binary data (buffers), cryptography and data streams.  </br>
@@ -110,3 +110,20 @@ When the apt repository is complete, it is installed via the command. </br>
 
 The last version of Node.js installed is checked thought the "node -v" command. </br>
 
+# Mobius Installation
+
+Mobius server platform is distributed with the source code package in OCEAN alliance website (http://www.iotocean.org) or the Mobius GitHub (https://github.com/IoTKETI/Mobius ). </br>
+
+User can download the zipped package and configure the Mobius server in terms of communication port and CSE name etc. </br>
+
+<img width="600" alt="2018-02-16 16:09" src="https://user-images.githubusercontent.com/29790334/36297839-35047e18-1338-11e8-9dc9-2422ba2d8712.png"></br>
+
+After downloading, unzip the package and you will see the included folders and files as Figure. The roles of files are introduced in Table 1.</br>
+
+<img width="600" alt="2018-02-16 16:09" src="https://user-images.githubusercontent.com/29790334/36297631-259aa67e-1337-11e8-975a-551c1eda1620.png"></br>
+
+The unzipped node.js files can be directly executed without any additional compiling operation. But there are several node.js modules which are not yet installed. To install the required additional node.js modules, open a Linux terminal window and go to the directory where the unzipped package and run command as shown as Figure. </br>
+
+`npm install` </br>
+
+ 
