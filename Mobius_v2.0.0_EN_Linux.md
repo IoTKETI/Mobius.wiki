@@ -1,6 +1,18 @@
 *Installation Guide for Mobius_v2.0.0 with Linux (English)*
-# Pre-requisites Installation (Linux)
-## MySQL Installation </br>
+# Mobius Server Platform Installation
+
+## Introduction </br>
+
+Mobius Yellow Turtle server platform deploys MySQL DBMS as a database so MySQL is required to be installed as a basic and then MQTT server and Mobius server have to install one by one. Note that it is unnecessary to install MQTT server if MQTT protocol and MQTT related functions are not supported. </br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36298285-b8b19712-133a-11e8-9b10-c153cdd61cc8.png"></br>
+</div>
+
+## Pre-requisites Installation (Linux) </br>
+
+### MySQL Installation </br>
+
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193022-80cc8666-11a7-11e8-9f84-df67a645b6b7.png"></br>
 
 Mobius server platform stores the data uploaded from devices into MySQL database. MySQL is an open source RDBMS and the installation procedures are introduced as follows:
@@ -37,7 +49,7 @@ The root password will be displayed when you proceed the installation. This pass
 
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36194066-ac571324-11ab-11e8-9de1-3be1b799968d.png"></br>
 
-You can check whether the version of MySQL installed is version 5.7 or not by using "mysql -version" command. </br>
+You can check whether the version of MySQL installed is version 5.7 or not by using **mysql -version** command. </br>
   
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36194317-80072b64-11ac-11e8-95dd-774473077022.png"></br>
 
@@ -47,9 +59,9 @@ MySQL will run automatically when the installation is complete. However, you can
 
 By this, we have installed MySQL successfully and then we have to configure the MySQL in terms of creation of a database for Mobius. In *OCEAN alliance* website download page, the MySQL database file can be downloaded to use. How to download and import the file will be explained later. </br>
 
-## MQTT Server Installation </br>
+### MQTT Server Installation </br>
 
-Mobius enables IoT devices to communicate with MQTT server through MQTT protocol. To use this function, an MQTT broker needs to be installed. We recommend using open source MQTT broker Mosquitto server. Note: MQTT protocol can optionally support, if users are not implement MQTT functionalities, “installation of MQTT server” step can be ignored. In addition, the installation process requires installing the version of MQTT supported by Linux.
+Mobius enables IoT devices to communicate with MQTT server through MQTT protocol. To use this function, an MQTT broker needs to be installed. We recommend using open source MQTT broker Mosquitto server. Note: MQTT protocol can optionally support, if users are not implement MQTT functionalities, **installation of MQTT server** step can be ignored. In addition, the installation process requires installing the version of MQTT supported by Linux.
 
 <img width="300" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36194720-3cb9f876-11ae-11e8-9964-682f212e63d8.png"></br>
 
@@ -67,25 +79,25 @@ and </br>
 
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36194895-dad4d42c-11ae-11e8-9567-7ee164f53e42.png"></br>
 
-Check the installed version of mosquito through the "mosquitto -v" command. </br>
+Check the installed version of mosquito through the **mosquitto -v** command. </br>
 
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36194897-dc86cfc8-11ae-11e8-9e25-7ac45377511e.png"></br>
 
 After installed Mosquitto broker, we can test whether the Mosquitto broker works properly or not as follows: </br>
 
-Step -1: Subscription test </br>
+**Step -1: Subscription test** </br>
 
 Open the Terminal Command and input command as below </br>
 
 `mosquitto_sub -h localhost -t /mytopic/1` </br>
 
-Step -2: Notification test </br>
+**Step -2: Notification test** </br>
 
 Open the Terminal Command and input command as below </br>
 
 `mosquitto_pub -h localhost -t /mytopic/1 -m "Hello MQTT test"` </br>
 
-## Node JS Installation </br>
+### Node JS Installation </br>
 Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. In contrast to multi-thread based servers, node.js operates on a single thread using non-blocking I/O calls and it allows to support tens of thousands of concurrent connections. With node.js, users don’t need to worry about the dead-locking of processes because almost no function in node.js directly performs I/O. So there is no locking problem at all and therefore, scalable systems can be reasonably developed through node.js. </br>
 
 Node.js was originally written by developer Ryan Dahl in 2009 and distributed as an open source. Currently a diverse of modules developed from contributors are included such as covering file system I/O, networking, binary data (buffers), cryptography and data streams.  </br>
@@ -108,9 +120,9 @@ When the apt repository is complete, it is installed via the command. </br>
 
 <img width="600" alt="2018-02-16 16:09" src="https://user-images.githubusercontent.com/29790334/36297203-c0d5efde-1334-11e8-84c7-b800f71598d5.png"></br>
 
-The last version of Node.js installed is checked thought the "node -v" command. </br>
+The last version of Node.js installed is checked thought the **node -v** command. </br>
 
-# Mobius Installation
+## Mobius Installation
 
 Mobius server platform is distributed with the source code package in OCEAN alliance website (http://www.iotocean.org) or the Mobius GitHub (https://github.com/IoTKETI/Mobius ). </br>
 
@@ -126,4 +138,52 @@ The unzipped node.js files can be directly executed without any additional compi
 
 `npm install` </br>
 
+ <img width="600" alt="2018-02-16 16:09" src="https://user-images.githubusercontent.com/29790334/36297634-26cdd11a-1337-11e8-8cb1-fdce8dfbcd5b.png"></br>
+
+After running the npm install command, all additional required node.js modules will be generated and stored in node_modules folder. You can see there is a node_modules folder in the unzipped Mobius source folder as shown as Figure. </br>
+
+ <img width="600" alt="2018-02-16 16:09" src="https://user-images.githubusercontent.com/29790334/36297636-286e684a-1337-11e8-8682-77e3ed7100dc.png"></br>
+
+By this, we have installed all required software and modules to run Mobius server. Users can run node mobius.js on the command line to activate the Mobius server. The installation of Mobius server is almost done and only a few configurations are left.</br>
+
+***
+
+# Running Mobius Server </br>
+
+## Runtime Environment Configuration </br>
+
+A configuration file **conf.json** is included in the unzipped folder of Mobius package. User can customize the communication port **csebaseport** for CSEBase which is the root of all resources to be created in the hierarchical structure in Mobius server, and the MySQL database connection password **dbpass** as shown in Figure 27. These configurations are required to guarantee that the Mobius server is accessible from the CSEBase port and MySQL database with the configured password. In addition, there are configuration data included in **mobius.js** module file as shown in Figure. </br>
+
+ <img width="600" alt="2018-02-16 16:09" src="https://user-images.githubusercontent.com/29790334/36298530-eaed5418-133b-11e8-91fb-a7aea8ab6139.png"></br>
+
+ <img width="600" alt="2018-02-16 16:09" src="https://user-images.githubusercontent.com/29790334/36298532-eb702898-133b-11e8-8d85-a24c40b7bb92.png"></br>
+
+By this, we have done all installation and configurations for the Mobius server platform. </br>
+
+## Running Mobius Server </br>
+
+Now users can run </br>
+
+`node mobius.js` </br>
  
+command to run Mobius server and it runs as shown in Figure. </br>
+
+ <img width="600" alt="2018-02-16 16:09" src="https://user-images.githubusercontent.com/29790334/36298695-ae01b2aa-133c-11e8-8297-180cdb448605.png"> </br>
+
+## Test </br>
+
+### oneM2MBrowser </br>
+
+Refer to the oneM2MBrowser manual from OCEAN webpage. </br>
+
+http://iotocean.org/archives/module/onem2mbrower </br>
+
+### Postman </br>
+
+The Mobius server accepts valid HTTP request in terms of POST, GET, PUT and DELETE request following oneM2M service primitives. In this session, we provide several examples to test against the installed Mobius server platform using Postman Rest Client (hereafter short for Postman). Postman is a Google Chrome extension which you can use to easily test Web API methods. It can also be used against 3rd party APIs. We use Postman to test Mobius APIs. </br>
+
+Users can install Postman through Google Chrome web browser. Go to the Chrome Settings option and it brings you to the Chrome Extension (plugins) page where there is a ‘Get more extensions’ option through which more extensions can be downloaded as shown as Figure.
+
+
+
+
