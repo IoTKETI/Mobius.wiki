@@ -166,9 +166,146 @@ mobius.js가 Mobius의 메인 코드를 실행하는 파일이다. app.js는 대
 
 <img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352509-67e40bca-14fd-11e8-8003-47ac87560971.png"></br>
 
-<img width="300" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352512-6aa619a2-14fd-11e8-91a9-c664cb74b9e7.png"></br>
+<img width="200" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352512-6aa619a2-14fd-11e8-91a9-c664cb74b9e7.png"></br>
 
 이렇게 설치가 되면 다음 그림과 같이 node_modules 폴더가 생긴 것을 볼 수 있다. 이제 모듈 설치가 끝났으니 다음과 같이 node mobius.js를 실행하면 Mobius 서버 플랫폼 설치가 완료된다. </br>
+
+### mobiusdb 데이터베이스 생성 </br>
+
+위의 Mobius 구동 개발환경에서 MySQL을 설치했으므로 MySQL Workbench가 설치가 되어 있을 것이다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352562-2094d28a-14fe-11e8-8f23-ace8caab7e93.png"></br>
+
+MySQL Workbench를 실행하고 **Connections** 를 선택한다. </br>
+
+<img width="200" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352563-233a091a-14fe-11e8-92c0-60a28fbb75fa.png"></br>
+
+MySQL을 설치할 때 설정한 암호를 입력하면 사용할 수 있다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352565-2738724a-14fe-11e8-8111-8a54ab5e131e.png"></br>
+
+Workbench는 GUI환경에서 MySQL을 다룰 수 있는 프로그램으로 SQL 쿼리를 날릴 수 있는 것은 물론 데이터베이스, 테이블 생성, Import, Export 등 다양한 MySQL 관리 작업을 할 수 있다.  </br>
+
+** 데이터베이스 생성 ** </br>
+
+<img width="200" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352588-80b25fde-14fe-11e8-8e96-efaa99d0f3b3.png"></br>
+
+위의 그림처럼 SCHEMAS 빈 곳에서 **마우스 오른쪽 버튼을 클릭** 하면 뜨는 메뉴에서 **Create Schema…** 선택한다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352589-838c800e-14fe-11e8-91a0-b4a8ab4646a7.png"></br>
+
+스키마 생성 창이 뜨면 데이터베이스 이름을 **mobiusdb** 입력하고 **Apply 버튼** 을 누르면 데이터베이스가 생성된다. </br>
+
+<img width="400" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352590-87915fd0-14fe-11e8-9ce6-12ab4d3a7fb5.png"></br>
+
+**mobiusdb** 데이터가 생성이 되면 위의 그림과 같이 왼쪽 창에 데이터베이스가 생성됨을 확인할 수 있고 마우스 오른쪽 버튼을 눌러 **Set as Default Schema** 로 설정을 해 준다. </br>
+
+**mobiusdb로 테이블 가져오기** </br>
+
+Import할 Mobius DB 테이블에 대한 sql 파일은 앞서 다운로드한 Mobius가 설치된 폴더내의 mobius폴더에 위치해 있다. </br>
+
+<img width="200" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352619-03b1d982-14ff-11e8-814c-3b5fea4461c9.png"></br>
+
+mobiusdb로 테이블을 가져오기 위해 Workbench의 Server 메뉴에서 **Data Import** 를 선택한다. Data Import 창에서 **Import from Self-Contained File** 을 선택하고 위의 그림에 있는 **mobiusdb.sql** 파일을 선택한다. 이후 **Default Target Schema** 로 앞서 만든 **mobiusdb를 선택** 하고 **Start Import** 를 누르면 다음 그림과 같이 Mobius에서 사용되는 테이블이 생성된다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352620-06b10658-14ff-11e8-9cdf-ef377f5503e8.png"></br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352621-08d65e74-14ff-11e8-9c4a-148e99a48015.png"></br>
+
+Data Import를 수행한 후에는 테이블이 보이지 않으면 위에 있는 **새로고침 아이콘** 을 클릭해야 Import 된 테이블들을 볼 수 있다. </br>
+
+
+***
+
+
+# Mobius 서버 플랫폼 구동 </br>
+
+Mobius 서버 설치까지 정상적으로 설치된 후 Mobius를 구동하기 전에 환경 설정을 해야 정상적으로 구동할 수 있다 </br>
+
+## 환경설정 </br>
+
+Mobius의 환경 설정은 **conf.json** 파일을 통해 설정을 변경할 수 있다. 
+
+<img width="200" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352653-8df4ebca-14ff-11e8-9935-ca51e4ef7170.png"></br>
+
+Mobius 구동 시 필요한 설정은 위와 같이 Mobius가 오픈하는 포트 번호와 환경구축 시 설치한 MySQL 데이터베이스 접근 암호를 설정해줘야 한다. </br>
+
+위의 정보를 구축하고자 하는 설정 정보로 업데이트를 한 후 아래와 같이 설치된 폴더에서 ‘node mobius.js’ 명령어를 실행하여 Mobius 서버 플랫폼을 구동할 수 있다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352662-ab7a3d30-14ff-11e8-81d9-aad6efab6f1b.png"></br>
+
+추가적으로 설정을 변경하고 싶다면 직접 소스를 변경하여야 한다. 추가적인 설정변경은mobius.js 파일을 통해 이루어 진다. mobius.js 파일에 보면 다음과 같다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352664-bbce7228-14ff-11e8-8b86-72e1d23fcb12.png"></br>
+
+mobius.js 서버의 정보 설정 </br>
+
+**o usecsetype: 서버 타입, Mobius는 IN-CSE로써 ‘in’으로 입력되어야 한다.** </br>
+
+**o usecsebase: Mobius에 대한 CSEBase 이름을 나타낸다. 디폴트로 mobius-yt로 되어 있다.** </br>
+
+**o usecseid: Mobius에 대한 cseid를 입력한다. cseid는 ‘/’로 시작하여야 하며, 디폴트로 csebase 이름 앞에 ‘/’를 붙여서 사용한다.**</br>
+
+**o usedbhost: DB 서버 주소, 디폴트로 localhost를 사용한다.** </br>
+
+**o usemqttbroker: mqtt broker 호스트 주소, 디폴트로 localhost를 사용한다. ** </br>
+
+## 테스트 </br>
+
+### 리소스뷰어(oneM2M Browser) 활용 </br>
+
+Mobius와 nCube를 통해 만들어진 디바이스가 제대로 동작하는지 테스트하기 위해 웹으로 제공하는 리소스뷰어를 사용할 수 있다. 리소스뷰어는 윈도우 파일 탐색기와 비슷하게 트리 구조의 리소스를 보여주고 리소스 생성, 삭제의 간단한 동작을 수행할 수 있다.
+웹버전의 리소스뷰어는 아래의 url로 제공하고 있다. </br>
+
+http://203.253.128.161:7575 </br>
+
+웹버전의 리소스뷰어 Mobius의 리소스만을 볼 수 있는 도구이고 다른 oneM2M 플랫폼의 구조를 볼 수 있는 버전은 OCEAN의 GitHub에 윈도우 응용 프로그램 버전의 oneM2M Browser로 제공하고 있다. 위의 주소로 접속하면 아래와 같이 리소스뷰어 홈페이지가 출력된다. 메뉴의 Sesource Monitor를 선택하거나 표시된 부분을 선택하면 리소스뷰어로 전환된다.
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350882-4a602cf6-14e3-11e8-89fe-e7142230d49b.png"></br>
+
+아래와 같이 리소스뷰어가 보이면 표신된 부분에 Mobius에 생성된 리소스의 url을 입력하고 Strat 버튼을 누르면 해당 url의 리소스 구조를 볼 수 있다. url 부분의 처음은 콤보박스로 되어 있고 이전 Mobius와 Mobius release 2를 선택할 수 있다. 이후 부분은 직접 입력해야 하고 여기에 생성한 AE의 name을 입력하면 된다.</br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350884-61ab444a-14e3-11e8-82bc-0d25fd469e1c.png"></br>
+
+### Postman 활용 </br>
+
+크롬 확장 프로그램인 Postman을 활용하여 직접 구축한 Mobius를 동작을 테스트 할 수 있다. 아래와 같이 크롬 브라우저에서 설정 메뉴를 선택하고 설정화면의 확장 프로그램 탭에서 **더 많은 확장 프로그램 다운로드**를 선택한다. 검색란에 **postman rest client**를 입력하고 Postman을 찾아 설치할 수 있다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350931-87486bc8-14e4-11e8-98df-d97d8f66fc03.png"></br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350938-a0d48554-14e4-11e8-856a-c01bba4f5baf.png"></br>
+
+Postman을 설치하면 아래와 같이 실행이 된다. Mobius 테스트를 위해 OCEAN에서 미리 만들어 둔 스크립트를 다운받아 Import 한다. Import 하는 방법은 그림과 같이 Collections 탭을 선택하고 바로 오른쪽 위에 Import 메뉴를 선택한다. Import를 위한 창이 열리면 Upload files 탭의 파일 선택을 눌러 OCEAN에서 다운로드 받은 스크립트 파일을 선택하고 Import 한다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350952-e41da5de-14e4-11e8-95ed-8b1c75a8f705.png"></br>
+
+Import가 성공하면 아래 그림처럼 왼쪽에 Mobius-yt-release1 이라는 콜렉션 탭이 생성이 될 것이다. 이 테스트 스크립트는 현재 지원되는 리소스의 CRUD를 할 수 있도록 정리를 해 둔 것이고 xml 데이터 포맷으로 테스트 할 수 있도록 설정되어 있다. </br>
+
+<img width="300" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36351031-76d1295e-14e6-11e8-8bc9-77cd2ad0a6d4.png"></br>
+
+테스트를 위해 직접 구축한 서버 정보를 입력해야 하는데 아래 그림과 같이 주소창에서 {{mp_url}} 값을 설정해 주어야 한다. {{mp_url}} 대신에 **http://(직접구축한서버주소):포트번호**를 입력하여 사용할 수 있다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36351039-a61ad9ee-14e6-11e8-8429-38cdd585b7ba.png"></br>
+
+그러면, {{mp_url}} 설정하는 방법은 아래와 같다. </br>
+
+<img width="400" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36351046-cabd902a-14e6-11e8-9933-e024ecf4ba3e.png"></br>
+
+포스트맨 창에서 오른쪽 위에 보면 설정할 수 있는 리스트박스가 있고 이를 선택하면 그림과 같이 리스트 메뉴가 나온다. 이 때 Manage Environments 를 선택한다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36351055-e7af8706-14e6-11e8-94d3-0cec00dd62c4.png"></br>
+
+설정 창이 나오면 Add 버튼을 눌러 아래와 같이 {{mp_url}} 값을 입력한다. </br>
+
+**○ 설정에 대한 이름을 입력한다. (mobius-yt:7579)** </br>
+
+**○ mp_url 이라고 입력한다.** </br>
+
+**○ 접속하고자 하는 서버 주소를 입력한다. (http://203.253.128.161:7579) 설정이 완료되면 Add 버튼을 눌러 추가하고 창을 닫는다.** </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36351066-36110e7e-14e7-11e8-8c0f-a9b51a54f4c6.png"></br>
+
+다시 포스트맨 창으로 돌아와서 리스트 박스에서 방금 추가한 설정을 선택하면 이후 매번 주소를 입력할 필요없이 배포한 스크립트를 사용할 수 있다. </br>
 
 
 
