@@ -83,7 +83,7 @@ Mobius Platform은 디바이스와의 통신을 위해 MQTT 프로토콜을 지�
 
 http://mosquitto.org </br>
 
-위의 사이트에서 다운로드 받을 수 있다. MQTT 서버는 만약 MQTT를 지원하지 않는다면 설치를 하지 않아도 무방하다. 사이트에서 **다운로드 메뉴**를 누르고 **Binary Installation** 의 **Windows 설치파일 ( mosquitto-1.4.3-install-win32.exe )**을 선택하여 mosquito 설치파일을 다운로드 하여 설치한다. 현재 버전은 추가로 작업해야 하는 작업이 있는데 이에 대한 설치 방법은 “mosquitto 설치” 인터넷으로 검색하면 쉽게 찾을 수 있고 그대로 따라해서 설치할 수 있다. 본 문서는 추가 작업 없는 이전 버전을 설치하는 방법에 대해 설명한다.
+위의 사이트에서 다운로드 받을 수 있다. MQTT 서버는 만약 MQTT를 지원하지 않는다면 설치를 하지 않아도 무방하다. 사이트에서 **다운로드 메뉴**를 누르고 **Binary Installation** 의 **Windows 설치파일 ( mosquitto-1.4.3-install-win32.exe )** 을 선택하여 mosquito 설치파일을 다운로드 하여 설치한다. 현재 버전은 추가로 작업해야 하는 작업이 있는데 이에 대한 설치 방법은 “mosquitto 설치” 인터넷으로 검색하면 쉽게 찾을 수 있고 그대로 따라해서 설치할 수 있다. 본 문서는 추가 작업 없는 이전 버전을 설치하는 방법에 대해 설명한다.
 
 <img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352366-35af193a-14fb-11e8-870e-45608a86a54b.png"></br>
 
@@ -118,4 +118,57 @@ mosquitto가 제대로 설치되었는지 테스트하기 위해 명령 프롬�
 <img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352419-0849bd3c-14fc-11e8-92da-d82f520c15ae.png"></br>
 
 <img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352420-0a13e61a-14fc-11e8-88a4-521c3e6efd4f.png"></br>
+
+
+### Node JS 설치  </br>
+
+node.js는 고성능의 비동기 IO (Async/Non-blocking IO)를 지원하는 single thread 기반 네트워크 서버이다. 2009년 Ryan Dahl에 의해 개발이 시작되었고 현재 수많은 지원 모듈을 가지고 있는 오픈 소스 프로젝트 중 하나이다. Node.js는 Google Chrome V8 엔진으로 개발되어 있고 Event 기반의 프로그래밍 모델로써 프로그래밍 언어로는 Java script를 사용한다. 근래에 들어서 많은 인터넷 기업들이 node.js를 도입하고 있다 </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352435-6c233dce-14fc-11e8-9927-5ded1e7eeb21.png"></br>
+
+http://www.nodejs.org 페이지에서 **Install 버튼**을 누르면 OS에 맞는 **인스톨러를 다운로드** 해준다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352438-6f1b2974-14fc-11e8-808f-890d251a7c48.png"></br>
+
+다음으로 위와 같이 다운로드한 인스톨러를 실행한다. **디폴트** 로 **Next 버튼** 을 누르면 설치가 완료되고, 설치가 되었으면 설치된 디렉토리를 **PATH** 에 추가한다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352441-7262dc12-14fc-11e8-856f-bce8c71fb4f6.png"></br>
+
+**Path를 선택** 하고 아래와 같이 **C:\Program Files (x86)\nodejs\** 를 추가하고 **확인** 버튼을 누른다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352442-74928ed8-14fc-11e8-8e92-81c3a6231244.png"></br>
+
+노드가 제대로 설치가 되었는지 확인한다. Node.js는 대화형 cli를 제공한다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352443-763fe762-14fc-11e8-9450-cc8758180526.png"></br>
+
+위와 같이 실행이 되면 node.js가 제대로 설치가 된 것이다. </br>
+
+## Mobius 설치 </br>
+
+Mobius Platform은 GitHub를 통해 Mobius 서버 플랫폼 소스를 공개하고 있다. Mobius 서버 플랫폼 압축 파일을 다운로드 받은 후, 제공된 매뉴얼에 따라 Port 정보 등의 Configuration 정보를 설정한다. </br>
+
+### 다운로드 및 모듈 설치  </br>
+
+Mobius 설치 파일은 **OCEAN Alliance**에서 제공하는 **GitHub (https://github.com/IoTKETI/Mobius)** 접속하여 아래와 같이 Mobius 서버 파일을 다운로드한다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352484-170ca84c-14fd-11e8-915d-9291831f09c1.png"></br>
+
+다운로드한 파일을 적당한 곳에서 압축을 풀면 다음과 같이 node.js 버전의 Mobius 파일들을 볼 수 있다. Node.js는 별도의 컴파일 과정이 필요하지 않으므로 바로 압축을 푼 후 실행할 수 있다. 이전의 MySQL과 Node.js가 제대로 설치가 되어 있다면 Mobius에 사용된 node.js 모듈을 설치하면 별도의 작업없이 실행이 가능하다. </br>
+
+<img width="300" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352498-4b738be6-14fd-11e8-8a5c-856866e23339.png"></br>
+
+mobius.js가 Mobius의 메인 코드를 실행하는 파일이다. app.js는 대문역할과 라우팅 역할을 수행하는 메인 코드이다. mobius 폴더에 있는 파일들이 실제 패킷을 처리하고 DB 엑세스와 응답을 수행하는 코드들이다. 현재는 추가적인 node.js 모듈들이 설치가 되어있지 않아 에러가 날 것이다. 다음과 같이 명령 프롬프트를 실행시키고 npm 툴을 이용해 필요한 모듈을 설치해야 한다. package.json 파일에 필요한 모듈 리스트를 가지고 있다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352508-65f3e376-14fd-11e8-9020-3831624f2817.png"></br>
+
+위와 같이 **npm install** 을 입력하고 엔터를 치면 아래와 같이 필요한 모듈들이 설치가 된다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352509-67e40bca-14fd-11e8-8003-47ac87560971.png"></br>
+
+<img width="300" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352512-6aa619a2-14fd-11e8-91a9-c664cb74b9e7.png"></br>
+
+이렇게 설치가 되면 다음 그림과 같이 node_modules 폴더가 생긴 것을 볼 수 있다. 이제 모듈 설치가 끝났으니 다음과 같이 node mobius.js를 실행하면 Mobius 서버 플랫폼 설치가 완료된다. </br>
+
+
 
