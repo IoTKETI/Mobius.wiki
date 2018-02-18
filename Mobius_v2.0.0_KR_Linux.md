@@ -75,6 +75,75 @@ Windows mosquitto는 홈페이지에서 하나만 다운로드하여 설치하�
 
 `sudo apt-get install mosquitto-clients` </br>
 
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350351-6bbcd394-14da-11e8-818f-8163421f54e7.png"></br>
 
+설치된 mosquito 버전을 *mosquitto -v* 명령어를 통해 확인한다. </br>
 
+다음 과정을 통해 설치된 mosquitto를 동작테스트를 할 수 있다. </br>
+
+`mosquitto_sub.exe -h localhost -t /mytopic/1` </br>
+
+`mosquitto_pub.exe -h localhost -t /mytopic/1 -m "Hello MQTT test"` </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350402-9ec17056-14da-11e8-94bb-df84a0e86598.png"></br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350403-a084e18e-14da-11e8-8718-fe98a283437e.png"></br>
+
+### Node JS 설치 </br>
+
+Node.js는 고성능의 비동기 IO (Async/Non-blocking IO)를 지원하는 single thread 기반  네트워크 서버이다. 2009년 Ryan Dahl에 의해 개발이 시작되었고 현재 수많은 지원 모듈을 가지고 있는 오픈 소스 프로젝트 중 하나이다. Node.js는 Google Chrome V8 엔진으로 개발되어 있고 Event 기반의 프로그래밍 모델로써 프로그래밍 언어로는 Java script를 사용한다. 근래에 들어서 많은 인터넷 기업들이 Node.js를 도입하고 있다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350432-f19038d0-14da-11e8-98fb-2c6c4fbf4704.png"></br>
+
+*sudo apt-get install nodejs* 명령어를 통해 v6.x 버전을 설치하는 것도 가능하지만 여기에서는 v8.x 버전을 설치 할 것이다. v8.x은 패키지에서 바로 설치하는 것이 불가능하기 때문에 데비안과 우분투 운영체제의 바이너리 배포판 저장소 Node source홈페이지에서 제공 하는 최신 v8 LTS을 </br> 
+
+`curl –sL https://deb.nodesource.con/setup_8.x | sudo -E bash –` </br>
+
+명령어를 통해 apt 저장소를 추가한다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350444-29466902-14db-11e8-9276-ce0de486fdfe.png"></br>
+
+그리고 다음과 같은 명령어를 통해 설치한다. </br>
+
+`sudo apt-get install –y nodejs` </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350459-730ce9da-14db-11e8-8bd2-e013b078fc98.png"></br>
+
+*node –v* 명령어를 통해 설치한 버전을 확인한다. </br>
+
+## Mobius 설치 </br>
+
+Mobius Platform은 GitHub를 통해 Mobius 서버 플랫폼 소스를 공개하고 있다. Mobius 서버 플랫폼 압축 파일을 다운로드 받은 후, 제공된 매뉴얼에 따라 Port 정보 등의 Configuration 정보를 설정한다. </br>
+
+### 다운로드 및 모듈 설치  </br>
+
+Mobius 설치 파일은 *OCEAN Alliance*에서 제공하는 GitHub (https://github.com/IoTKETI/Mobius) 접속하여 아래와 같이 Mobius 서버 파일을 다운로드한다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350479-d5e2f040-14db-11e8-82c6-e2cd448e6bea.png"></br>
+
+다운로드한 파일을 적당한 곳에서 압축을 풀면 다음과 같이 node.js 버전의 Mobius 파일들을 볼 수 있다. Node.js는 별도의 컴파일 과정이 필요하지 않으므로 바로 압축을 푼 후 실행할 수 있다. 이전의 MySQL과 Node.js가 제대로 설치가 되어 있다면 Mobius에 사용된 node.js 모듈을 설치하면 별도의 작업없이 실행이 가능하다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350488-f583dc84-14db-11e8-87a7-fb59ee44a6dd.png"></br>
+
+mobius.js가 Mobius의 메인 코드를 실행하는 파일이다. app.js는 대문 역할과 라우팅 역할을 수행하는 메인 코드이다. mobius 디렉토리에 있는 파일들이 실제 패킷을 처리하고 DB 엑세스와 응답을 수행하는 코드들이다. 현재는 추가적인 node.js 모듈들이 설치가 되어있지 않아 에러가 날 것이다. 다음과 같이 명령 프롬프트를 실행시키고 npm 툴을 이용해 필요한 모듈을 설치해야 한다. package.json 파일에 필요한 모듈 리스트를 가지고 있다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350498-0d781cc4-14dc-11e8-9629-ba7b04300b7a.png"></br>
+
+위와 같이 명령어를 입력하고 엔터를 치면 아래 그림 같이 필요한 모듈들이 설치가 된다. </br>
+
+`npm install` </br>
+
+만약 권한으로 오류가 발생하면 아래와 같은 명령어로 설치한다 </br>
+
+`sudo npm install` </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350518-58cad6ee-14dc-11e8-8f88-92273839db39.png"></br>
+
+설치가 완료되면 위의 그림과 같이 node_modules 폴더가 생긴 것을 볼 수 있다. 이제 모듈 설치가 끝났으니 다음과 같이 *node mobius.js*를 실행하면 Mobius 서버 플랫폼 설치가 완료된다 </br>
+
+### mobiusdb 데이터베이스 생성(Linux) </br>
+
+다운로드 받은 Mobius 소스코드 디렉토리안에 있는 Mobius 디렉토리에 mobiusdb.sql 파일이 있다 이 파일을 통해 데이터베이스를 구성한다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350518-58cad6ee-14dc-11e8-8f88-92273839db39.png"></br>
 
