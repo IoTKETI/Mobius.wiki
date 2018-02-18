@@ -124,6 +124,31 @@ After installation of Node.js, check the system environment variables table (her
 
 To test whether Node.js is installed properly, open a Windows Command Prompt window and under the user directory, run node command to enable node.js mode. In the node.js mode, input **console.log("hello node.js");** if receives response **hello node.js** then it indicates the Node.JS are installed and works properly.</br>
 
-<img width="400" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351780-1a7a35fe-14f2-11e8-875a-fe6253c80c37.png"></br> 
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351780-1a7a35fe-14f2-11e8-875a-fe6253c80c37.png"></br> 
 
-<img width="400" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351782-1cb43720-14f2-11e8-9193-a21ff88efc22.png"></br> 
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351782-1cb43720-14f2-11e8-9193-a21ff88efc22.png"></br> 
+
+## Mobius Installation </br>
+
+Mobius server platform is distributed with the source code package in OCEAN alliance website (http://www.iotocean.org) or the Mobius GitHub (https://github.com/IoTKETI/Mobius ). </br>
+
+User can download the zipped package and configure the Mobius server in terms of communication port and CSE name etc. following this Mobius user guide. </br>
+
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351831-81462a36-14f2-11e8-9155-e7147e618bc0.png"></br> 
+
+After downloading, unzip the package and you will see the included folders and files as Figure 30. The roles of files are introduced in Table. </br>
+
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351832-841cc9ae-14f2-11e8-8e06-c6edf10f3687.png"></br> 
+
+The unzipped node.js files can be directly executed without any additional compiling operation. But there are several node.js modules are not yet installed. To installed the required additional node.js modules, open a Windows command prompt window and go to the directory where the unzipped package and run **npm install** command as shown as Figure Run **npm install** command to install additional node.js modules. <.br>
+
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351834-87764fbc-14f2-11e8-857b-08389b38f305.png"></br> 
+
+After running the **npm install** command, all additional required node.js modules will be generated and stores in node_modules folder as shown as Figure 32 Installation of additional node.js modules You can see there is a node_modules folder in the unzipped mobius source folder as shown as Figure. </br>
+
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351835-89a82ed6-14f2-11e8-835f-c9d20fddec69.png"></br> 
+
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351836-8ee9358e-14f2-11e8-8ead-365214e2a200.png"></br> 
+
+Until this step, we have installed all required software and modules to run Mobius server. Users can run node mobius.js in the command line to activate the Mobius server. The installation of Mobius server is almost done and only a few configurations are left. </br>
+
