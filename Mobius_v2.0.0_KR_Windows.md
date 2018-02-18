@@ -25,7 +25,7 @@ http://www.mysql.com </br>
 
 http://dev.mysql.com/downloads/mysql </br>
 
-MySQL에 들어가 보면 MySQL의 다양한 버전이 있는데 위 링크를 클릭해서 들어가면 무료로 사용할 수 있는 GPL버전인 MySQL Community Server를 다운받을 수 있다. 여기서는 윈도우에 MySQL을 설치하기 위해 Windows (x86, 64-bit), MySQL Installer MSI라고 적힌 Download 버튼을 클릭한다. (MySQL에는 MySQL Enterprise Edition이나 MySQL Cluster CGE처럼 유로로 사용해야 하는(commercial) 것도 있으니 참고하길 바란다.) </br>
+MySQL에 들어가 보면 MySQL의 다양한 버전이 있는데 위 링크를 클릭해서 들어가면 무료로 사용할 수 있는 GPL버전인 MySQL Community Server를 다운받을 수 있다. 여기서는 윈도우에 MySQL을 설치하기 위해 **Windows (x86, 64-bit), MySQL Installer MSI라고 적힌 Download 버튼** 을 클릭한다. (MySQL에는 MySQL Enterprise Edition이나 MySQL Cluster CGE처럼 유로로 사용해야 하는(commercial) 것도 있으니 참고하길 바란다.) </br>
 
 웹 설치가 아닌, 설치파일 전부를 다운로드 받아 설치하기 위해서는 Zip Archive 다운로드 버튼을 클릭한다. 이 버전은 웹 설치가 어려운 곳에서 MySQL을 설치할 때 이 버전을 활용할 수 있다. </br>
 
@@ -35,7 +35,7 @@ MySQL에 들어가 보면 MySQL의 다양한 버전이 있는데 위 링크를 �
 
 <img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352246-4a2ebe44-14f9-11e8-8256-71b1c193ce9a.png"></br>
 
-MySQL 설치파일을 다운받아서 실행시켜보면 위와 같은 화면이 나오면 라이선스에 동의를 하고 Next 버튼을 누른다. </br>
+MySQL 설치파일을 다운받아서 실행시켜보면 위와 같은 화면이 나오면 라이선스에 동의를 하고 **Next 버튼**을 누른다. </br>
 
 <img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352249-4e6b0166-14f9-11e8-8869-1faac8479d9b.png"></br>
 
@@ -55,7 +55,7 @@ MySQL 환경설정 작업을 위해 **Next** </br>
 
 <img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352262-9db161b6-14f9-11e8-9fc0-46299406fe7a.png"></br>
 
-**루트암호(Root Password)**를 지정한다. </br>
+**루트암호(Root Password)** 를 지정한다. </br>
 
 <img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352263-9f57fafc-14f9-11e8-876e-ead3a6a052d3.png"></br>
 
@@ -76,4 +76,46 @@ MySQL 환경설정 작업을 위해 **Next** </br>
 <img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352290-f2fef282-14f9-11e8-8217-741021815660.png"></br>
 
 MySQL 설치가 완료되었다. 마지막 **Finish 버튼**을 누른다. </br>
+
+### MQTT 서버 설치 </br>
+
+Mobius Platform은 디바이스와의 통신을 위해 MQTT 프로토콜을 지원하고 있으며 이를 위해서 오픈소스로 제공되는 MQTT broker Mosquitto 서버를 설치한다. </br>
+
+http://mosquitto.org </br>
+
+위의 사이트에서 다운로드 받을 수 있다. MQTT 서버는 만약 MQTT를 지원하지 않는다면 설치를 하지 않아도 무방하다. 사이트에서 **다운로드 메뉴**를 누르고 **Binary Installation** 의 **Windows 설치파일 ( mosquitto-1.4.3-install-win32.exe )**을 선택하여 mosquito 설치파일을 다운로드 하여 설치한다. 현재 버전은 추가로 작업해야 하는 작업이 있는데 이에 대한 설치 방법은 “mosquitto 설치” 인터넷으로 검색하면 쉽게 찾을 수 있고 그대로 따라해서 설치할 수 있다. 본 문서는 추가 작업 없는 이전 버전을 설치하는 방법에 대해 설명한다.
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352366-35af193a-14fb-11e8-870e-45608a86a54b.png"></br>
+
+mosquitto 사이트의 download 사이트에서 **Older downloads are available** 을 선택한다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352380-63494730-14fb-11e8-8580-8d47dafc9c89.png"></br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352369-3b609e08-14fb-11e8-817b-189caf9b420f.png"></br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352371-3d3f1c04-14fb-11e8-99b6-11ce04af272e.png"></br>
+
+파일 목록이 보이면 표시된 순서대로 클릭하여 다운로드 하면 mosquitto mqtt broker를 설치할 수 있다. 다운로드한 설치파일을 실행하면 다음과 같이 설치가 진행된다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352389-8b740ca4-14fb-11e8-8f1c-d07b329f2c24.png"></br>
+
+설치 중에 아래의 그림처럼 윈도우 서비스로 mosquito 서버를 시작하는 옵션이 나오는데 아래와 같이 **디폴트**로 두고 **Next**를 누른다. 설치 후 별도의 작업 없이 윈도우 서비스로 등록되어 mosquito 서버가 자동을 시작되는 옵션이다.
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352390-8d9389a6-14fb-11e8-854b-d2e222f40a78.png"></br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352392-90982b2a-14fb-11e8-94f2-3166935e3591.png"></br>
+
+설치가 완료되면 정상적으로 설치가 되었겠지만 아래와 같이 MQTT broker mosquito 서버의 정상 동작을 확인할 수 있다. 설치가 완료되면 윈도우 서비스로 등록한 mosquitto를 시작해 주어야 한다. 다음 그림과같이 **윈도우 작업관리자**를 열면 서비스 탭에서 mosquitto를 찾을 수 있다. 처음 설치된 후에 **mosquitto는 중지됨으로 되어있을 것이고 마우스 오른쪽 버튼을 눌러 시작을 눌러 서비스를 시작**할 수 있다. </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352395-9fbefa84-14fb-11e8-80b6-a7064aabd126.png"></br>
+
+mosquitto가 제대로 설치되었는지 테스트하기 위해 명령 프롬프트를 실행시키고 아래와 같이 mosquito 서버가 설치된 폴더로 이동하여 다음의 명령어를 실행한다. </br>
+
+`mosquitto_sub.exe -h localhost -t /mytopic/1` </br>
+
+`mosquitto_pub.exe -h localhost -t /mytopic/1 -m "Hello MQTT test"` </br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352419-0849bd3c-14fc-11e8-92da-d82f520c15ae.png"></br>
+
+<img width="600" alt="2018-02-18 22:02" src="https://user-images.githubusercontent.com/29790334/36352420-0a13e61a-14fc-11e8-88a4-521c3e6efd4f.png"></br>
 
