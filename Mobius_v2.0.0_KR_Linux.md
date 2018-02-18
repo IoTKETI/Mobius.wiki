@@ -233,5 +233,44 @@ http://203.253.128.161:7575 </br>
 
 크롬 확장 프로그램인 Postman을 활용하여 직접 구축한 Mobius를 동작을 테스트 할 수 있다. 아래와 같이 크롬 브라우저에서 설정 메뉴를 선택하고 설정화면의 확장 프로그램 탭에서 **더 많은 확장 프로그램 다운로드**를 선택한다. 검색란에 **postman rest client**를 입력하고 Postman을 찾아 설치할 수 있다. </br>
 
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350931-87486bc8-14e4-11e8-98df-d97d8f66fc03.png"></br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350938-a0d48554-14e4-11e8-856a-c01bba4f5baf.png"></br>
+
+Postman을 설치하면 아래와 같이 실행이 된다. Mobius 테스트를 위해 OCEAN에서 미리 만들어 둔 스크립트를 다운받아 Import 한다. Import 하는 방법은 그림과 같이 Collections 탭을 선택하고 바로 오른쪽 위에 Import 메뉴를 선택한다. Import를 위한 창이 열리면 Upload files 탭의 파일 선택을 눌러 OCEAN에서 다운로드 받은 스크립트 파일을 선택하고 Import 한다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350952-e41da5de-14e4-11e8-95ed-8b1c75a8f705.png"></br>
+
+Import가 성공하면 아래 그림처럼 왼쪽에 Mobius-yt-release1 이라는 콜렉션 탭이 생성이 될 것이다. 이 테스트 스크립트는 현재 지원되는 리소스의 CRUD를 할 수 있도록 정리를 해 둔 것이고 xml 데이터 포맷으로 테스트 할 수 있도록 설정되어 있다. </br>
+
+<img width="300" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36351031-76d1295e-14e6-11e8-8bc9-77cd2ad0a6d4.png"></br>
+
+테스트를 위해 직접 구축한 서버 정보를 입력해야 하는데 아래 그림과 같이 주소창에서 {{mp_url}} 값을 설정해 주어야 한다. {{mp_url}} 대신에 **http://(직접구축한서버주소):포트번호**를 입력하여 사용할 수 있다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36351039-a61ad9ee-14e6-11e8-8429-38cdd585b7ba.png"></br>
+
+그러면, {{mp_url}} 설정하는 방법은 아래와 같다. </br>
+
+<img width="400" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36351046-cabd902a-14e6-11e8-9933-e024ecf4ba3e.png"></br>
+
+포스트맨 창에서 오른쪽 위에 보면 설정할 수 있는 리스트박스가 있고 이를 선택하면 그림과 같이 리스트 메뉴가 나온다. 이 때 Manage Environments 를 선택한다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36351055-e7af8706-14e6-11e8-94d3-0cec00dd62c4.png"></br>
+
+설정 창이 나오면 Add 버튼을 눌러 아래와 같이 {{mp_url}} 값을 입력한다. </br>
+
+**○ 설정에 대한 이름을 입력한다. (mobius-yt:7579)** </br>
+
+**○ mp_url 이라고 입력한다.** </br>
+
+**○ 접속하고자 하는 서버 주소를 입력한다. (http://203.253.128.161:7579) 설정이 완료되면 Add 버튼을 눌러 추가하고 창을 닫는다.** </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36351066-36110e7e-14e7-11e8-8c0f-a9b51a54f4c6.png"></br>
+
+다시 포스트맨 창으로 돌아와서 리스트 박스에서 방금 추가한 설정을 선택하면 이후 매번 주소를 입력할 필요없이 배포한 스크립트를 사용할 수 있다. </br>
+
+
+
+
 
 
