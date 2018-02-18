@@ -136,7 +136,7 @@ User can download the zipped package and configure the Mobius server in terms of
 
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351831-81462a36-14f2-11e8-9155-e7147e618bc0.png"></br> 
 
-After downloading, unzip the package and you will see the included folders and files as Figure 30. The roles of files are introduced in Table. </br>
+After downloading, unzip the package and you will see the included folders and files as Figure. The roles of files are introduced in Table. </br>
 
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351832-841cc9ae-14f2-11e8-8e06-c6edf10f3687.png"></br> 
 
@@ -144,7 +144,7 @@ The unzipped node.js files can be directly executed without any additional compi
 
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351834-87764fbc-14f2-11e8-857b-08389b38f305.png"></br> 
 
-After running the **npm install** command, all additional required node.js modules will be generated and stores in node_modules folder as shown as Figure 32 Installation of additional node.js modules You can see there is a node_modules folder in the unzipped mobius source folder as shown as Figure. </br>
+After running the **npm install** command, all additional required node.js modules will be generated and stores in node_modules folder as shown as Figure Installation of additional node.js modules You can see there is a node_modules folder in the unzipped mobius source folder as shown as Figure. </br>
 
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36351835-89a82ed6-14f2-11e8-835f-c9d20fddec69.png"></br> 
 
