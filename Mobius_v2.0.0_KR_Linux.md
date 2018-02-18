@@ -123,7 +123,9 @@ Mobius 설치 파일은 *OCEAN Alliance*에서 제공하는 GitHub (https://gith
 
 다운로드한 파일을 적당한 곳에서 압축을 풀면 다음과 같이 node.js 버전의 Mobius 파일들을 볼 수 있다. Node.js는 별도의 컴파일 과정이 필요하지 않으므로 바로 압축을 푼 후 실행할 수 있다. 이전의 MySQL과 Node.js가 제대로 설치가 되어 있다면 Mobius에 사용된 node.js 모듈을 설치하면 별도의 작업없이 실행이 가능하다. </br>
 
-<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350488-f583dc84-14db-11e8-87a7-fb59ee44a6dd.png"></br>
+<div align="center">
+<img width="300" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350488-f583dc84-14db-11e8-87a7-fb59ee44a6dd.png"></br>
+</div>
 
 mobius.js가 Mobius의 메인 코드를 실행하는 파일이다. app.js는 대문 역할과 라우팅 역할을 수행하는 메인 코드이다. mobius 디렉토리에 있는 파일들이 실제 패킷을 처리하고 DB 엑세스와 응답을 수행하는 코드들이다. 현재는 추가적인 node.js 모듈들이 설치가 되어있지 않아 에러가 날 것이다. 다음과 같이 명령 프롬프트를 실행시키고 npm 툴을 이용해 필요한 모듈을 설치해야 한다. package.json 파일에 필요한 모듈 리스트를 가지고 있다. </br>
 
