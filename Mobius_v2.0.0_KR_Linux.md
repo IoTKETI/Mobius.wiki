@@ -147,5 +147,91 @@ mobius.js가 Mobius의 메인 코드를 실행하는 파일이다. app.js는 대
 
 다운로드 받은 Mobius 소스코드 디렉토리안에 있는 Mobius 디렉토리에 mobiusdb.sql 파일이 있다 이 파일을 통해 데이터베이스를 구성한다. </br>
 
-<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350518-58cad6ee-14dc-11e8-8f88-92273839db39.png"></br>
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350735-4907d6fe-14e0-11e8-86f4-3ae1edf5a73c.png"></br>
+
+먼저 데이터베이스를 생성하기에 앞서 </br>
+
+`sudo mysql –u root –p` </br>
+
+명령어를 입력하여 root 으로 로그인을 한다. 입력하면 패스워드를 입력하라는 메시지를 볼 수 있는데 Mysql을 설치할 때 생성했던 패스워드를 입력한다. 접속이 되면 </br>
+
+`CREATE DATABASE mobiusdb;`</br>
+
+ 를 입력하여 데이터베이스를 생성한다. 생성이 되었는지 </br>
+
+`SHOW DATABASES;` </br>
+
+를 입력하면 확인할 수 있다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350756-c9bffd30-14e0-11e8-8f1b-f2a31f462d51.png"></br>
+
+다음으로 생성한 Mobius DB 테이블 생성을 위해 mobiusdb.sql 파일이 위치한 \mobius-2.0\mobius 디렉토리로 이동한 후에 </br>
+
+`sudo mysql –u root –p mobiusdb < modiusdb.sql` </br>
+
+명령어를 입력하면 mobiusdb에 테이블이 구성된다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350757-cb66e112-14e0-11e8-83ff-b874d57e83ad.png"></br>
+
+DB에 정상적으로 테이블이 생성되었는지 확인을 위해 mysql에 로그인하여 </br>
+
+`USE mobiusdb;` </br>
+
+를 입력하여 DB를 선택한다. 선택된 mobiusdb안에 </br>
+
+`SHOW TABLES;` </br>
+
+를 통해 테이블이 구성되어있는 것을 확인 수 있다. </br>
+
+# Mobius 서버 플랫폼 구동 </br>
+
+Mobius 서버 설치까지 정상적으로 설치된 후 Mobius를 구동하기 전에 환경 설정을 해야 정상적으로 구동할 수 있다. </br>
+
+## 환경설정 </br>
+
+Mobius의 환경 설정은 *conf.json* 파일을 통해 설정을 변경할 수 있다. </br>
+
+<img width="300" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350813-db587c42-14e1-11e8-8c51-d14c0431627f.png"></br>
+
+Mobius 구동 시 필요한 설정은 위와 같이 Mobius가 오픈하는 포트 번호와 환경구축 시 설치한 MySQL 데이터베이스 접근 암호를 설정해줘야 한다. 위의 정보를 구축하고자 하는 설정 정보로 업데이트를 한 후 아래와 같이 설치된 폴더에서 **node mobius.js** 명령어를 실행하여 Mobius 서버 플랫폼을 구동할 수 있다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350823-11ba337a-14e2-11e8-88bf-4a55b51bce08.png"></br>
+
+추가적으로 설정을 변경하고 싶다면 직접 소스를 변경하여야 한다. 추가적인 설정변경은mobius.js 파일을 통해 이루어 진다. mobius.js 파일에 보면 다음과 같다. </br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350828-31f76252-14e2-11e8-8e87-a7b363200800.png"></br>
+
+mobius.js 서버의 정보 설정 </br>
+**o usecsetype: 서버 타입, Mobius는 IN-CSE로써 ‘in’으로 입력되어야 한다.** </br>
+
+**o usecsebase: Mobius에 대한 CSEBase 이름을 나타낸다. 디폴트로 mobius-yt로 되어 있다.**</br>
+
+**o usecseid: Mobius에 대한 cseid를 입력한다. cseid는 ‘/’로 시작하여야 하며, 디폴트로 csebase 이름 앞에 ‘/’를 붙여서 사용한다.**</br>
+
+**o usedbhost: DB 서버 주소, 디폴트로 localhost를 사용한다.**</br>
+
+**o usemqttbroker: mqtt broker 호스트 주소, 디폴트로 localhost를 사용한다.**</br>
+
+## 테스트 </br>
+
+### 리소스뷰어(oneM2M Browser) 활용 </br>
+
+Mobius와 nCube를 통해 만들어진 디바이스가 제대로 동작하는지 테스트하기 위해 웹으로 제공하는 리소스뷰어를 사용할 수 있다. 리소스뷰어는 윈도우 파일 탐색기와 비슷하게 트리 구조의 리소스를 보여주고 리소스 생성, 삭제의 간단한 동작을 수행할 수 있다.
+웹버전의 리소스뷰어는 아래의 url로 제공하고 있다. </br>
+
+http://203.253.128.161:7575 </br>
+
+웹버전의 리소스뷰어 Mobius의 리소스만을 볼 수 있는 도구이고 다른 oneM2M 플랫폼의 구조를 볼 수 있는 버전은 OCEAN의 GitHub에 윈도우 응용 프로그램 버전의 oneM2M Browser로 제공하고 있다. 위의 주소로 접속하면 아래와 같이 리소스뷰어 홈페이지가 출력된다. 메뉴의 Sesource Monitor를 선택하거나 표시된 부분을 선택하면 리소스뷰어로 전환된다.
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350882-4a602cf6-14e3-11e8-89fe-e7142230d49b.png"></br>
+
+아래와 같이 리소스뷰어가 보이면 표신된 부분에 Mobius에 생성된 리소스의 url을 입력하고 Strat 버튼을 누르면 해당 url의 리소스 구조를 볼 수 있다. url 부분의 처음은 콤보박스로 되어 있고 이전 Mobius와 Mobius release 2를 선택할 수 있다. 이후 부분은 직접 입력해야 하고 여기에 생성한 AE의 name을 입력하면 된다.</br>
+
+<img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350884-61ab444a-14e3-11e8-82bc-0d25fd469e1c.png"></br>
+
+### Postman 활용 </br>
+
+크롬 확장 프로그램인 Postman을 활용하여 직접 구축한 Mobius를 동작을 테스트 할 수 있다. 아래와 같이 크롬 브라우저에서 설정 메뉴를 선택하고 설정화면의 확장 프로그램 탭에서 **더 많은 확장 프로그램 다운로드**를 선택한다. 검색란에 **postman rest client**를 입력하고 Postman을 찾아 설치할 수 있다. </br>
+
+
 
