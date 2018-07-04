@@ -99,5 +99,5 @@ Edit destination URI like below. <br>
 And send it, then response could be taken. <br>
 <img src="https://user-images.githubusercontent.com/29790334/42265249-f48a56ae-7fad-11e8-9c47-ff98b006fb4d.png" width="800"> <br>
 4. Also you can see that all of request and response packets are encrypted. <br>
-(If you want to test using non-localhost machine, you have to disable SSL certificate verification option) <br>
+(If you want to test using non-localhost machine, you have to disable SSL certificate verification option of Postman) <br>
 <img src="https://user-images.githubusercontent.com/29790334/42276475-d5d4eab4-7fce-11e8-8b2d-7b895aae3a2b.png" width="800"> <br>
