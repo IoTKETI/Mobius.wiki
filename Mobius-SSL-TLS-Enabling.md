@@ -2,9 +2,9 @@
 
 ## Introduction </br>
 
-Mobius can provide the confidentiality and integrity of the data transmitted using the https and mqtts protocols based on Secure Sockets Layer / Transport Layer Security (SSL/TLS). <br>
-Typically, commercial servers are issued certificates through a validated certificate authority (CA) to use SSL/TLS, but for personal use, openSSL is used to create and use certificates to avoid paying the cost of issuing certificates. <br>
-This document provide guide how generate certificate using openSSL and applying to Mobius. <br>
+Mobius can provide confidentiality and integrity of the data transmitted using the https and mqtts protocols based on Secure Sockets Layer / Transport Layer Security (SSL/TLS). <br>
+Commercial servers are issued certificates through a validated Certificate Authority (CA) to use SSL/TLS, but for personal use, an openSSL is used to create and use certificates to avoid paying the cost of issuing certificates. <br>
+This document provides guide to 'how to generate certificate using openSSL and applying to Mobius'. <br>
 
 
 ## openSSL Installation <br>
@@ -13,7 +13,7 @@ This document provide guide how generate certificate using openSSL and applying 
 
 <img src="https://user-images.githubusercontent.com/29790334/42218213-c9eca858-7f02-11e8-82a3-daa5a06c5271.png" width="600"> <br>
 Download [opsnSSL for Windows](https://code.google.com/archive/p/openssl-for-windows/downloads) and extract the zip file. <br>
-And then, open CMD and enter the directory what you download and extract. <br>
+And then, open CMD and enter in to the downloaded and extracted directory. <br>
 For example, if you download and extract file on C directory, CMD command entering the directory is below. <br>
 `cd C:\openssl-0.9.8k_X64`
 
@@ -46,7 +46,7 @@ To create server key pair, enter command below. <br>
 `openssl genrsa -out server-key.pem 4096` <br>
 <img src="https://user-images.githubusercontent.com/29790334/42222889-54c5b06a-7f11-11e8-8b34-92670fef6de5.png" width="500">
 
-And then, enter command below to create csr what will be needed to create server certificate. <br>
+And then, enter command below to create csr which will be needed to create server certificate. <br>
 `openssl req -new -out server-csr.pem -key server-key.pem` <br>
 To create csr file, some information are required. Input your information. <br>
 In this section, What you have to note is that you have to enter your server's domain name on Common Name field. <br>
@@ -57,7 +57,7 @@ Now, create server certificate using server-ser.pem and ca-crt.pem. The command 
 <img src="https://user-images.githubusercontent.com/29790334/42225304-315bdb8a-7f17-11e8-94f7-486d4e8fda0e.png" width="500">
 
 ## Mosquitto SSL/TLS Enabling
-To enable SSL/TLS on mosquitto, some works are required. <br>
+To enable SSL/TLS on mosquitto, some steps are required. <br>
 1. Copy and paste the ca-crt.pem file into the certs directory under /etc/mosquitto directory and the server-key.pem, server-crt.pem files into the ca_certificates directory under /etc/mosquitto directory. <br>
 (For Windows OS, mosquitto.conf file exist in C:\Program Files (x86)\mosquitto) <br>
 (For macOS and 1.4.14_2 version of mosquitto, mosquitto.conf file exist in /usr/local/Cellar/mosquitto/1.4.14_2/etc/mosquitto) <br>
@@ -75,9 +75,9 @@ Run mosquitto with command below. <br>
 <img src="https://user-images.githubusercontent.com/29790334/42258768-63679868-7f98-11e8-81f9-315a89f24d73.png" width="500"> <br>
 
 ## Mobius SSL/TLS Enabling
-To enable SSL/TLS on Mobius, some works are required.
-1. Delete server-key.pem, server-crt.pem, ca-crt.pem files what downloaded with Mobius.
-2. Copy and paste server-key.pem, server-crt.pem, ca-crt.pem what you create using openssl to Mobius root directory. <br>
+To enable SSL/TLS on Mobius, some steps are required.
+1. Delete server-key.pem, server-crt.pem, ca-crt.pem files which are downloaded with Mobius.
+2. Copy and paste server-key.pem, server-crt.pem, ca-crt.pem that you created using openssl to Mobius root directory. <br>
 <img src="https://user-images.githubusercontent.com/29790334/42230362-c702fe6e-7f23-11e8-80cb-35890bdbfc1e.png" width="350"> <br>
 3. Edit mobius.js 43 line code like below. <br>
 <img src="https://user-images.githubusercontent.com/29790334/42231487-9bf96f48-7f26-11e8-9db4-12442a1e8bde.png" width="400"> <br>
@@ -87,7 +87,7 @@ To enable SSL/TLS on Mobius, some works are required.
 
 
 ## SSL/TLS Test
-To test SSL/TLS setting of Mobius, [oneM2M API Testing](https://github.com/IoTKETI/oneM2M-API-Testing) and [Postman](https://www.getpostman.com) can be used and this guide use those. <br>
+To test SSL/TLS setting of Mobius, [oneM2M API Testing](https://github.com/IoTKETI/oneM2M-API-Testing) and [Postman](https://www.getpostman.com) can be used. <br>
 Download and install Postman. And then, import oneM2M API Testing to Postman. <br>
 Open Mobius_API_Release2 and click CSEBase, CSEBase RETRIEVE with Result Content set to 1 (Attributes) under Collections tab. <br>
 Edit destination URI like below. <br>
