@@ -64,7 +64,7 @@ To enable SSL/TLS on mosquitto, some steps are required. <br>
 (For Windows OS, mosquitto.conf file exist in C:\Program Files (x86)\mosquitto) <br>
 (For macOS and 1.4.14_2 version of mosquitto, mosquitto.conf file exist in /usr/local/Cellar/mosquitto/1.4.14_2/etc/mosquitto) <br>
 <img src="https://user-images.githubusercontent.com/29790334/42233189-be87bc40-7f2b-11e8-8c18-760c8b1d72cb.png" width="600"> <br>
-2. Edit mosquitto.conf to append SSL/TLS setting. <br>
+2. Edit mosquitto.conf to append SSL/TLS setting scripts. <br>
 (cafile, certfile, keyfile should be exact path where each files placed. Below example is for Ubuntu.) <br>
 `listener 8883` <br>
 `cafile /etc/mosquitto/ca_certificates/ca-crt.pem` <br>
