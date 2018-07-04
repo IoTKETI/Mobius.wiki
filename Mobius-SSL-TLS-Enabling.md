@@ -91,13 +91,14 @@ To enable SSL/TLS on Mobius, some steps are required.
 ## SSL/TLS Test
 To test SSL/TLS setting of Mobius, [oneM2M API Testing](https://github.com/IoTKETI/oneM2M-API-Testing) and [Postman](https://www.getpostman.com) can be used. <br>
 1. Download and install Postman. 
-2. Import oneM2M API Testing to Postman. <br>
+2. Download and extract oneM2M API Testing.
+3. Import oneM2M API Testing to Postman. <br>
 <img src="https://user-images.githubusercontent.com/29790334/42264334-4e43135a-7fab-11e8-9ab9-4b1f00b4e802.png" width="600"> <br>
-3. Open Mobius_API_Release2 and click CSEBase RETRIEVE under Collections tab. <br>
+4. Open Mobius_Release2 and click CSEBase RETRIEVE under Collections tab. <br>
 Edit destination URI like below. <br>
 `https://localhost:7579/Mobius` <br>
 And send it, then response could be taken. <br>
 <img src="https://user-images.githubusercontent.com/29790334/42265249-f48a56ae-7fad-11e8-9c47-ff98b006fb4d.png" width="800"> <br>
-4. Also you can see that all of request and response packets are encrypted. <br>
+5. Also you can see that all of request and response packets are encrypted. <br>
 (If you want to test using non-localhost machine, you have to disable SSL certificate verification option of Postman) <br>
 <img src="https://user-images.githubusercontent.com/29790334/42276475-d5d4eab4-7fce-11e8-8b2d-7b895aae3a2b.png" width="800"> <br>
