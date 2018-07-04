@@ -59,13 +59,20 @@ Now, create server certificate using server-ser.pem and ca-crt.pem. The command 
 ## Mosquitto SSL/TLS Enabling
 To enable SSL/TLS on mosquitto, some works are required. <br>
 1. Copy and paste the ca-crt.pem file into the certs directory under /etc/mosquitto directory and the server-key.pem, server-crt.pem files into the ca_certificates directory under /etc/mosquitto directory. <br>
+(For Windows OS, mosquitto.conf file exist in C:\Program Files (x86)\mosquitto) <br>
+(For macOS and 1.4.14_2 version of mosquitto, mosquitto.conf file exist in /usr/local/Cellar/mosquitto/1.4.14_2/etc/mosquitto) <br>
 <img src="https://user-images.githubusercontent.com/29790334/42233189-be87bc40-7f2b-11e8-8c18-760c8b1d72cb.png" width="600"> <br>
 2. Edit mosquitto.conf to append SSL/TLS setting. <br>
+(cafile, certfile, keyfile should be exact path where each files placed. Below example is for Ubuntu.) <br>
 `listener 8883` <br>
 `cafile /etc/mosquitto/ca_certificates/ca-crt.pem` <br>
 `certfile /etc/mosquitto/certs/server-crt.pem` <br>
 `keyfile /etc/mosquitto/certs/server-key.pem` <br>
 <img src="https://user-images.githubusercontent.com/29790334/42233440-89df0cfe-7f2c-11e8-931f-7b5b1854fbb3.png" width="600"> <br>
+3. Open CMD or terminal and enter into directory where mosquitto.conf placed. <br>
+Run mosquitto with command below. <br>
+`mosquitto -c mosquitto.conf` <br>
+<img src="https://user-images.githubusercontent.com/29790334/42258768-63679868-7f98-11e8-81f9-315a89f24d73.png" width="500"> <br>
 
 ## Mobius SSL/TLS Enabling
 To enable SSL/TLS on Mobius, some works are required.
@@ -76,6 +83,14 @@ To enable SSL/TLS on Mobius, some works are required.
 <img src="https://user-images.githubusercontent.com/29790334/42231487-9bf96f48-7f26-11e8-9db4-12442a1e8bde.png" width="400"> <br>
 4. Run Mobius with command below. <br>
 `node mobius.js` <br>
+<img src="https://user-images.githubusercontent.com/29790334/42258919-1872938e-7f99-11e8-96de-f41175c0bfee.png" width="500">
 
 
 ## SSL/TLS Test
+To test SSL/TLS setting of Mobius, [oneM2M API Testing](https://github.com/IoTKETI/oneM2M-API-Testing) and [Postman](https://www.getpostman.com) can be used and this guide use those. <br>
+Download and install Postman. And then, import oneM2M API Testing to Postman. <br>
+Open Mobius_API_Release2 and click CSEBase, CSEBase RETRIEVE with Result Content set to 1 (Attributes) under Collections tab. <br>
+Edit destination URI like below. <br>
+`https://localhost:7579/Mobius?rcn=1` <br>
+And send it, then response could be taken. <br>
+<img src="https://user-images.githubusercontent.com/29790334/42259087-d03f289c-7f99-11e8-9310-85529a483dbd.png" width="800"> <br>
