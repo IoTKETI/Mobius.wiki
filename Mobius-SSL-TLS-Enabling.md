@@ -84,7 +84,7 @@ To enable SSL/TLS on Mobius, some steps are required.
 3. Edit mobius.js 43 line code like below. <br>
 <img src="https://user-images.githubusercontent.com/29790334/42263394-dfb77842-7fa8-11e8-8744-0fbc29092a37.png" width="400"> <br>
 4. Run Mobius with command below. <br>
-`node mobius.js` <br>
+`sudo node mobius.js` <br>
 <img src="https://user-images.githubusercontent.com/29790334/42258919-1872938e-7f99-11e8-96de-f41175c0bfee.png" width="500"> <br>
 
 
@@ -98,3 +98,6 @@ Edit destination URI like below. <br>
 `https://localhost:7579/Mobius` <br>
 And send it, then response could be taken. <br>
 <img src="https://user-images.githubusercontent.com/29790334/42265249-f48a56ae-7fad-11e8-9c47-ff98b006fb4d.png" width="800"> <br>
+4. Also you can see that all of request and response packets are encrypted. <br>
+(If you want to test using non-localhost machine, you have to disable SSL certificate verification option) <br>
+<img src="https://user-images.githubusercontent.com/29790334/42276475-d5d4eab4-7fce-11e8-8b2d-7b895aae3a2b.png" width="800"> <br>
