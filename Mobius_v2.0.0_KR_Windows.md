@@ -242,7 +242,7 @@ mobius.js 서버의 정보 설정 </br>
 
 **o usecsetype: 서버 타입, Mobius는 IN-CSE로써 ‘in’으로 입력되어야 한다.** </br>
 
-**o usecsebase: Mobius에 대한 CSEBase 이름을 나타낸다. 디폴트로 mobius-yt로 되어 있다.** </br>
+**o usecsebase: Mobius에 대한 CSEBase 이름을 나타낸다. 디폴트로 Mobius로 되어 있다.** </br>
 
 **o usecseid: Mobius에 대한 cseid를 입력한다. cseid는 ‘/’로 시작하여야 하며, 디폴트로 csebase 이름 앞에 ‘/’를 붙여서 사용한다.**</br>
 
@@ -279,7 +279,7 @@ Postman을 설치하면 아래와 같이 실행이 된다. Mobius 테스트를 �
 
 <img width="600" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36350952-e41da5de-14e4-11e8-95ed-8b1c75a8f705.png"></br>
 
-Import가 성공하면 아래 그림처럼 왼쪽에 Mobius-yt-release1 이라는 콜렉션 탭이 생성이 될 것이다. 이 테스트 스크립트는 현재 지원되는 리소스의 CRUD를 할 수 있도록 정리를 해 둔 것이고 xml 데이터 포맷으로 테스트 할 수 있도록 설정되어 있다. </br>
+Import가 성공하면 아래 그림처럼 왼쪽에 Mobius release1 이라는 콜렉션 탭이 생성이 될 것이다. 이 테스트 스크립트는 현재 지원되는 리소스의 CRUD를 할 수 있도록 정리를 해 둔 것이고 xml 데이터 포맷으로 테스트 할 수 있도록 설정되어 있다. </br>
 
 <img width="300" alt="2018-02-18 18:18" src="https://user-images.githubusercontent.com/29790334/36351031-76d1295e-14e6-11e8-8bc9-77cd2ad0a6d4.png"></br>
 
@@ -297,7 +297,7 @@ Import가 성공하면 아래 그림처럼 왼쪽에 Mobius-yt-release1 이라�
 
 설정 창이 나오면 Add 버튼을 눌러 아래와 같이 {{mp_url}} 값을 입력한다. </br>
 
-**○ 설정에 대한 이름을 입력한다. (mobius-yt:7579)** </br>
+**○ 설정에 대한 이름을 입력한다. (Mobius)** </br>
 
 **○ mp_url 이라고 입력한다.** </br>
 
