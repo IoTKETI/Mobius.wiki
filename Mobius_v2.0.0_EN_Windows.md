@@ -3,7 +3,7 @@
 
 ## Introduction </br>
 
-Mobius Yellow Turtle server platform deploys MySQL DBMS as a database so MySQL is required to be installed as a basic and then MQTT server and Mobius server have to install one by one. Note that it is unnecessary to install MQTT server if MQTT protocol and MQTT related functions are not supported. </br>
+Mobius server platform deploys MySQL DBMS as a database so MySQL is required to be installed as a basic and then MQTT server and Mobius server have to install one by one. Note that it is unnecessary to install MQTT server if MQTT protocol and MQTT related functions are not supported. </br>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36298285-b8b19712-133a-11e8-9b10-c153cdd61cc8.png"></br>
