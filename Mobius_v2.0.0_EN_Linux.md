@@ -203,6 +203,34 @@ Figure 17 Mosquitto-clients installation
 </div>
 </br>
 
+Windows mosquitto can only be downloaded and installed from the homepage, but in Linux, mosquitto and mosquitto-clients must be installed separately.
+It is installed through the command *"sudo apt-get install mosquitto"* and *"sudo apt-get install mosquitto-clients"*.
+</br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846177-9ee34980-ce19-11e8-9602-358f29e899ae.jpg"></br>
+Figure 18 Check Mosquitto version
+</div>
+</br>
+
+Check the installed version of mosquito through the "mosquitto -v" command.
+</br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846214-c20df900-ce19-11e8-8e8d-e109476d283c.jpg"></br>
+Figure 19 Mosquitto broker test
+</div>
+</br>
+
+After installed Mosquitto broker, we can test whether the Mosquitto broker works properly or not as follows: <br/>
+Step -1: Subscription test
+①	Open the Terminal Command and input command as below
+*mosquitto_sub -h localhost -t /mytopic/1*
+Step -2: Notification test
+②	Open the Terminal Command and input command as below
+*mosquitto_pub -h localhost -t /mytopic/1 -m "Hello MQTT test"*</br>
+
+
 
 
 
