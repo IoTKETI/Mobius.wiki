@@ -85,3 +85,9 @@ Table 1 Function Reference Table for Node JS Files
 |  <center>Source File</center> |  <center>Role and Function</center> |
 |:--------|:--------|
 |mobius.js | This file initiates Mobius server and helps loading main Node JS files. It also contains configuration parameters for Mobius server such as defaultbodytype indicating the serialization, usecsetype indicating CSE type (either IN-CSE, MN-CSE or ASN-CSE), usecsebase indicating CSEBase name, usecseid indicating CSEID, usedbhost indicating the host address, and usedbpass indicating the password for MySQL etc. Users can modify those configuration parameters. |
+
+|app.js | This file acts as role of flow router and it is the main code running Mobius server. 
+①	It handles initial processing of received packets. 
+②	It initiates HTTP server with ‘listening’ mode to wait for HTTP requests target to the Mobius HTTP server.
+③	It handles the parsing of URL of packets and evaluate the correctness of the request body resulted of parsing. It then sends the request to resource.js to continue the processing if the request is valid one, otherwise throws exceptions. 
+This file also implements the server clustering algorithms to improve the performance of HTTP server.|
