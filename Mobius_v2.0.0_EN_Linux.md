@@ -116,4 +116,12 @@ Table 1 Function Reference Table for Node JS Files
 # 2. Mobius Server Platform Installation
 ## 2.1.	Introduction </br>
 
+Mobius Yellow Turtle server platform deploys MySQL DBMS as a database so MySQL is required to be installed as a basic and then MQTT server and Mobius server have to install one by one. Note that it is unnecessary to install MQTT server if MQTT protocol and MQTT related functions are not supported.
+</br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46844973-4e1d2200-ce14-11e8-9166-0a9fab3b8b63.gif"></br>
+Figure 8 Mobius server installation procedures
+</div>
+
 
