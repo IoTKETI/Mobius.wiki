@@ -16,6 +16,7 @@ Mobius 플랫폼은 IoT 디바이스와 연동하기 위해 다음 그림과 같
 Figure 2 Mobius 와 IoT 디바이스 연동
 </div>
 <br/>
+
 Mobius 플랫폼은 리소스를 생성하면 자동으로 해당 리소스를 접근할 수 있는 API가 자동으로 생성되며 이를 위한 인터페이스로 REST API인 OPEN API를 제공한다.
 <br/>
 
@@ -31,9 +32,9 @@ Figure 3 Mobius Platform 개요
 <br/>
 
 Mobius는 node js 를 사용하여 JavaScript 언어로 개발된 Mobius 서버 플랫폼으로 국제표준인 oneM2M 표준에 따라 개발되었다. Mobius 개발은 node js의 express framework을 사용하지 않고 express 모듈을 사용하여 개발되었고, http, mqtt, express 등 다양한 node js 모듈을 사용하고 있다. 
-<br/>
+<br/><br/>
 Mobius Platform은 oneM2M 표준을 준수하여 Http, MQTT, COAP, WebSocket 프로토콜과 Open API를 제공한다. oneM2M 표준에 따라 모비우스의 데이터 구조는 계층적인 리소스 구조를 가지고 있으며, 기본적으로 REST API 방식을 제공합니다. Mobius Platform은 Http Open API를 위한 Http 서버와 MQTT 지원을 위한 MQTT 서버, COAP을 위한 COAP 서버, WebSocket 지원을 위한 WebSocket 서버로 구성되어 있으며, 리소스 저장을 위한 DB는 MySQL DBMS를 사용한다.
-<br/>
+<br/><br/>
 
 ### 1.2.2. Mobius 서버 플랫폼 주요 기능 <br/>
 
@@ -49,17 +50,18 @@ Figure 4 Mobius 서버 플랫폼 주요 기능
 ### 1.2.3. Mobius 서버 플랫폼 구성 <br/>
 
 Mobius Platform은 디바이스와 어플리케이션을 연결하며, 디바이스와의 연결을 위해 HTTP, CoAP, MQTT, WebSocket 프로토콜을 지원하며, 리소스 저장을 위한 DB는 MySQL을 사용하여 구성된다.
-<br/>
+<br/><br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46843528-40649e00-ce0e-11e8-916a-f3c67819b51a.gif"><br/>
 Figure 5 Mobius 서버 플랫폼 시스템 구성
 </div>
+<br/>
 
 ### 1.2.4. Mobius 서버 플랫폼 S/W 아키텍처 </br>
 
 Mobius는 Node JS를 기반으로 JavaScript 언어로 개발되었다. DB는 MySQL을 지원하고 있으며 통신 프로토콜은 HTTP, MQTT, CoAP, WebSocket을 지원한다. 아래는 Mobius의 소프트웨어 아키텍처를 나타낸다.
-<br/>
+<br/><br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46843567-7dc92b80-ce0e-11e8-8d03-c6181e9e422c.gif"></br>
@@ -68,15 +70,15 @@ Figure 6 Mobius S/W 아키텍처
 <br/>
 
 위의 Mobius SW 아키텍처는 컴포넌트 개념의 기능 아키텍처를 나타낸다. Mobius 플랫폼은 기본적으로 http 서버를 중심으로 MQTT Broker, COAP Server, WebSocket Server가 구축된다. 위의 그림처럼 MQTT의 경우 내부적으로 MQTT  HTTP로 변환하는 proxy를 구현하여 MQTT를 지원하고 있고 COAP과 WebSocket도 같은 구조로 구현되어 있다. Mobius는 requester와 responder크게 두부분으로 구성되고 requester는 DB 엑세스를 위한 컴포넌트를 포함하고 있다. 모든 HTTP request 요청은 requestor 컴포넌트로 전달되고 parser – actor를 거쳐 실제 데이터베이스에 데이터를 엑세스하는 sql문을 만들고 db connector를 통해 데이터를 생성하거나 조회, 검색을 수행한다. DB 데이터 엑세스 결과가 나오면 request에 대한 응답으로 xml, json, cbor의 데이터 포맷을 결정하고 responder에 의해 처리된다.
-<br/>
+<br/><br/>
 Mobius는 윈도우 파일 탐색기와 같은 트리 형태의 리소스 체계를 가지고 이를 지원하고 있다. 리소스 체계는 파일 탐색기의 폴더를 접근하는 것처럼 각 Resource는 Resource 를 접근할 수 있는 URI와 그대로 매핑된다. 예를 들어 IN-CSE 밑에, AE 밑에, container 밑의 데이터를 접근하는 URL은 아래와 같다.
-<br/>
+<br/><br/>
 http://hostname:port/IN-CSE_name/AE_name/container_name/contentInstance_name
-<br/>
+<br/><br/>
 
 이처럼 모든 리소스는 위와 같은 방법으로 접근할 수 있으며 POST, GET, PUT, DELETE http method를 통해 생성, 조회, 업데이트, 삭제 동작을 수행할 수 있다. (OCEAN의 API 문서 참조)<br/>
 Container 밑에 container를 생성할 수 있고 현재 URL의 깊이는 제한하고 있지 않다.
-<br/>
+<br/><br/>
 
 
 ### 1.2.5. Mobius 서버 디렉토리 구조 </br>
@@ -113,8 +115,8 @@ Table 1 Mobius 폴더 구조의 구체적 기능 및 역할
 |**pxy_ws.js** | 이 파일은 websocket to http binding 하는 파일로써 websocket 데이터를 처리하는 파일이다. 시작될 때 websocket 서버를 생성하고 이후 websocket 데이터가 수신되면 이를 http 패킷으로 변환해서 Mobius로 전달하고 Mobius로부터 response을 받으면 이를 다시 websocket 패킷으로 만들어 websocket으로 response 한다. |
 |**mobius/acp.js** | accessControlPolicy 리소스 파일 – 접근제어 관련 리소스 |
 |**mobius/ae.js** | AE 리소스 파일 |
-|**mobius/cb.js** | CSEBase 리소스 파일 - Mobius 자신의 정보를 가진다. |
-|**mobius/cin.js** | contentInstance 리소스 파일 – 실제 데이터가 여기에 저장된다.  |
+|**mobius/cb.js** | CSEBase 리소스 파일 - Mobius 자신의 정보 |
+|**mobius/cin.js** | contentInstance 리소스 파일 – 실제 데이터가 저장 |
 |**mobius/cnt.js** | container 리소스 파일 |
 |**mobius/csr.js** | remoteCSE 리소스 파일 |
 |**mobius/grp.js** | group 리소스 파일 |
@@ -127,6 +129,7 @@ Table 1 Mobius 폴더 구조의 구체적 기능 및 역할
 |**mobius/req.js** | request 리소스 파일 – nonblocking 기능 지원 |
 |**mobius/nod.js** | node 리소스 파일 |
 |**mobius/mgo.js** | mgmtObj 리소스 파일 |
+<br/>
 
 # 2. Mobius 서버 플랫폼 설치
 ## 2.1. 설치개요 </br>
