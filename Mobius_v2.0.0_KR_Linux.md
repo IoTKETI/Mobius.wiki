@@ -401,4 +401,42 @@ Figure 32 추가 설정 변경
     - usedbhost: DB 서버 주소, 디폴트로 localhost를 사용한다.<br/>
     - usemqttbroker: mqtt broker 호스트 주소, 디폴트로 localhost를 사용한다.<br/><br/>
 
+## 3.2. 테스트 </br>
+### 3.2.1. 리소스뷰어(oneM2M Browser) 활용
+
+Mobius와 nCube를 통해 만들어진 디바이스가 제대로 동작하는지 테스트하기 위해 웹으로 제공하는 리소스뷰어를 사용할 수 있다. 리소스뷰어는 윈도우 파일 탐색기와 비슷하게 트리 구조의 리소스를 보여주고 리소스 생성, 삭제의 간단한 동작을 수행할 수 있다.
+<br/><br/>
+웹버전의 리소스뷰어는 아래의 url로 제공하고 있다.<br/><br/>
+http://203.253.128.161:7575<br/><br/>
+웹버전의 리소스뷰어 Mobius의 리소스만을 볼 수 있는 도구이고 다른 oneM2M 플랫폼의 구조를 볼 수 있는 버전은 OCEAN의 GitHub에 윈도우 응용 프로그램 버전의 oneM2M Browser로 제공하고 있다.<br/><br/>
+위의 주소로 접속하면 아래와 같이 리소스뷰어 홈페이지가 출력된다. 메뉴의 Sesource Monitor를 선택하거나 표시된 부분을 선택하면 리소스뷰어로 전환된다.<br/><br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46859910-103af080-ce4a-11e8-9d17-67b0d5f1db82.jpg"></br>
+Figure 33 리소스 뷰어 홈페이지
+</div>
+<br/><br/>
+
+아래와 같이 리소스뷰어가 보이면 표신된 부분에 Mobius에 생성된 리소스의 url을 입력하고 Strat 버튼을 누르면 해당 url의 리소스 구조를 볼 수 있다. url 부분의 처음은 콤보박스로 되어 있고 이전 Mobius와 Mobius release 2를 선택할 수 있다. 이후 부분은 직접 입력해야 하고 여기에 생성한 AE의 name을 입력하면 된다.
+<br/><br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46859915-116c1d80-ce4a-11e8-90f8-7adef79ab707.jpg"></br>
+Figure 34 리소스 뷰어 홈페이지 사용법
+</div>
+<br/>
+<br/>
+
+### 3.2.2. Postman 활용
+크롬 확장 프로그램인 Postman을 활용하여 직접 구축한 Mobius를 동작을 테스트 할 수 있다. 
+아래와 같이 크롬 브라우저에서 설정 메뉴를 선택하고 설정화면의 확장 프로그램 탭에서 “더 많은 확장 프로그램 다운로드”를 선택한다. 검색란에 “postman rest client”를 입력하고 Postman을 찾아 설치할 수 있다.
+<br/>
+
+
+
+
+
+
+
+
 
