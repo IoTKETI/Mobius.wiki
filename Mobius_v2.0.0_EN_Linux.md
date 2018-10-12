@@ -302,6 +302,68 @@ Figure 26 A node_modules folder created in unzipped source folder
 By this, we have installed all required software and modules to run Mobius server. Users can run node mobius.js on the command line to activate the Mobius server. The installation of Mobius server is almost done and only a few configurations are left.
 <br/>
 
+# 3.	Running Mobius Server
+## 3.1.	Runtime Environment Configuration </br>
+
+A configuration file *conf.json* is included in the unzipped folder of Mobius package. User can customize the communication port *csebaseport* for CSEBase which is the root of all resources to be created in the hierarchical structure in Mobius server, and the MySQL database connection password *dbpass* as shown in Figure 27. These configurations are required to guarantee that the Mobius server is accessible from the CSEBase port and MySQL database with the configured password. In addition, there are configuration data included in *mobius.js* module file as shown in Figure 28. 
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848502-30a48400-ce25-11e8-9476-54a68caa2505.jpg"></br>
+Figure 27 Mobius-YT server configuration file
+</div>
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848538-69dcf400-ce25-11e8-9606-16c0eb255e64.jpg"></br>
+Figure 28 Other configuration data in main code file
+</div>
+<br/>
+
+By this, we have done all installation and configurations for the Mobius server platform. 
+<br/>
+
+## 3.2.	Running Mobius Server <br/>
+Now users can run node *mobius.js* command to run Mobius server and it runs as shown in Figure 29. 
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848571-a1e43700-ce25-11e8-8ebc-d72b5d4c8db3.jpg"></br>
+Figure 29 Running Mobius server platform
+</div>
+<br/>
+
+## 3.3.	Test <br/>
+### 3.3.1. oneM2MBrowser <br/>
+Refer to the oneM2MBrowser manual from OCEAN webpage. 
+<br/>
+http://iotocean.org/archives/module/onem2mbrower
+<br/>
+
+### 3.3.2. Postman <br/>
+The Mobius server accepts valid HTTP request in terms of POST, GET, PUT and DELETE request following oneM2M service primitives. In this session, we provide several examples to test against the installed Mobius server platform using Postman Rest Client (hereafter short for Postman). Postman is a Google Chrome extension which you can use to easily test Web API methods. It can also be used against 3rd party APIs. We use Postman to test Mobius APIs.
+<br/>
+Users can install Postman through Google Chrome web browser. Go to the Chrome Settings option and it brings you to the Chrome Extension (plugins) page where there is a ‘Get more extensions’ option through which more extensions can be downloaded as shown as Figure 30.
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848646-043d3780-ce26-11e8-962c-182a1f85645f.JPG"></br>
+Figure 30 Download Postman REST Client
+</div>
+<br/>
+
+Postman provides an user interface to specify request headers and request body (if any). To simplify the test of Mobius API, we provide a collection of Postman script written for testing Mobius API. The Postman script is represented as a json file can be downloaded from OCEAN or GitHub. After download the Postman script, open the Postman and import the script as shown as Figure 31. 
+<br/>
+
+①	In ‘Collections’ view, a group of Postman scripts are listed<br/>
+②	Click ‘Import’ button and <br/>
+③	browse the downloaded script from the saved directory then the Postman script can be automatically added into the collections list.<br/>
+<br/>
+
+
+
+
+
 
 
 
