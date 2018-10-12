@@ -147,7 +147,28 @@ http://dev.mysql.com/downloads/mysql.
 MySQL 5.7 version can be installed with *"sudo apt-get install mysql-server"* command because Ubuntu version 16.04 or later is done without installing any additional package. Version 14.04 of Ubuntu requires that you download the deb file directly from the server and add it to the package installation list for MySQL 5.7 installation. The download will proceed through *"wget http://dev.mysql.com/get/mysql-apt-config_0.6.0-1_all.deb"*.
 </br>
 
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845608-18c60380-ce17-11e8-8124-ec7ca677a21d.jpg"></br>
+Figure 11 Downloaded MySQL deb file Installation
+</div>
 
+</br>
+The downloaded deb file is installed by using "dpkg" command. For the next step, select MySQL Server (mysql-5.7) in the Select MySQL Version screen, then select Apply to proceed.</br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845824-1617de00-ce18-11e8-8de6-86c098700314.jpg"></br>
+Figure 12 MySQL installation procedures
+</div>
+</br>
+
+Updating the installation package list can be done by typing "sudo apt-get update" command. And type "sudo apt-get install mysql-server". The root password will be displayed when you proceed the installation. This password is necessary for interworking with Mobius in the future, so you must remember to set the password.</br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845853-36479d00-ce18-11e8-9ba7-18fe260fcb5d.jpg"></br>
+Figure 13 Check MySQL version
+</div></br>
+
+You can check whether the version of MySQL installed is version 5.7 or not by using *"mysql -version"* command.</br>
 
 
 
