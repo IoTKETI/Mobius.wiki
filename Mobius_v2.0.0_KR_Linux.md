@@ -428,9 +428,76 @@ Figure 34 리소스 뷰어 홈페이지 사용법
 <br/>
 
 ### 3.2.2. Postman 활용
-크롬 확장 프로그램인 Postman을 활용하여 직접 구축한 Mobius를 동작을 테스트 할 수 있다. 
+크롬 확장 프로그램인 Postman을 활용하여 직접 구축한 Mobius를 동작을 테스트 할 수 있다. <br/>
+
 아래와 같이 크롬 브라우저에서 설정 메뉴를 선택하고 설정화면의 확장 프로그램 탭에서 “더 많은 확장 프로그램 다운로드”를 선택한다. 검색란에 “postman rest client”를 입력하고 Postman을 찾아 설치할 수 있다.
 <br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46860188-d6b6b500-ce4a-11e8-9865-aedf8c33178f.JPG"></br>
+Figure 35 Chrome에서 Postman 설치
+</div>
+<br/>
+
+Postman을 설치하면 아래와 같이 실행이 된다. Mobius 테스트를 위해 OCEAN에서 미리 만들어 둔 스크립트를 다운받아 Import 한다. Import 하는 방법은 그림과 같이 Collections 탭을 선택하고 바로 오른쪽 위에 Import 메뉴를 선택한다. Import를 위한 창이 열리면 Upload files 탭의 파일 선택을 눌러 OCEAN에서 다운로드 받은 스크립트 파일을 선택하고 import 한다.
+<br/><br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46860310-1da4aa80-ce4b-11e8-8014-2f06b4e3a07d.jpg"></br>
+Figure 36 Postman을 이용한  Mobius 테스트
+</div>
+<br/>
+
+Import가 성공하면 아래 그림처럼 왼쪽에 Mobius-yt-release1 이라는 콜렉션 탭이 생성이 될 것이다. 이 테스트 스크립트는 현재 지원되는 리소스의 CRUD를 할 수 있도록 정리를 해 둔 것이고 xml 데이터 포맷으로 테스트 할 수 있도록 설정되어 있다.
+<br/><br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46860384-49c02b80-ce4b-11e8-9da4-a53c6821f6ad.jpg"></br>
+Figure 37 Import 성공시 탭 화면
+</div>
+<br/>
+
+테스트를 위해 직접 구축한 서버 정보를 입력해야 하는데 아래 그림과 같이 주소창에서 {{mp_url}} 값을 설정해 주어야 한다. {{mp_url}} 대신에 http://(직접구축한서버주소):포트번호를 입력하여 사용할 수 있다.
+<br/><br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46860481-7f651480-ce4b-11e8-9111-dbd5b344aa78.jpg"></br>
+Figure 38 구축한 서버 정보 입력
+</div>
+<br/>
+
+{{mp_url}} 설정하는 방법은 아래와 같다.
+<br/>
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46860558-a15e9700-ce4b-11e8-9ef9-f8e2c111091e.jpg"></br>
+Figure 39 {{mp_url}} 설정하는 방법
+</div>
+<br/>
+
+포스트맨 창에서 오른쪽 위에 보면 설정할 수 있는 리스트박스가 있고 이를 선택하면 그림과 같이 리스트 메뉴가 나온다. 이 때 Manage Environments 를 선택한다.
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46860560-a1f72d80-ce4b-11e8-8748-2021185d2479.jpg"></br>
+Figure 40 {{mp_url}} 설정하는 방법
+</div>
+<br/>
+
+*설정 창이 나오면 Add 버튼을 눌러 아래와 같이 {{mp_url}} 값을 입력한다.<br/>
+1. 설정에 대한 이름을 입력한다. (mobius:7579)<br/>
+2. mp_url 이라고 입력한다.<br/>
+3. 접속하고자 하는 서버 주소를 입력한다. (http://203.253.128.161:7579)<br/><br/>
+설정이 완료되면 Add 버튼을 눌러 추가하고 창을 닫는다.<br/><br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46860561-a1f72d80-ce4b-11e8-857e-ac93928277ba.jpg"></br>
+Figure 41 포스트맨 설정
+</div>
+<br/>
+
+
+
+
 
 
 
