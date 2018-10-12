@@ -121,60 +121,59 @@ Mobius Yellow Turtle server platform deploys MySQL DBMS as a database so MySQL i
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845067-c08e0200-ce14-11e8-8789-f1b9c4a6e63c.jpg"></br>
 Figure 8 Mobius server installation procedures
-</div>
+</div><br/>
 
-## 2.2.	Pre-requisites Installation (Linux) </br>
-### 2.2.1. MySQL Installation </br>
+## 2.2.	Pre-requisites Installation (Linux) <br/>
+### 2.2.1. MySQL Installation <br/>
 
 <div align="center">
-<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845398-4fe7e500-ce16-11e8-980a-4cb07eb20e07.jpg"></br>
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845398-4fe7e500-ce16-11e8-980a-4cb07eb20e07.jpg"><br/>
 Figure 9 MySQL Introduction
-</div>
+</div><br/><br/>
 
 Mobius server platform stores the data uploaded from devices into MySQL database. MySQL is an open source RDBMS and the installation procedures are introduced as follows:
-</br>
+<br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845450-83c30a80-ce16-11e8-966d-0d37a741f219.jpg"></br>
 Figure 10 Download MySQL deb File
-</div>
+</div><br/><br/>
 
-</br>
+
 Different versions of MySQL are provided for downloading at below link: 
 http://dev.mysql.com/downloads/mysql.
 
 MySQL 5.7 version can be installed with *"sudo apt-get install mysql-server"* command because Ubuntu version 16.04 or later is done without installing any additional package. Version 14.04 of Ubuntu requires that you download the deb file directly from the server and add it to the package installation list for MySQL 5.7 installation. The download will proceed through *"wget http://dev.mysql.com/get/mysql-apt-config_0.6.0-1_all.deb"*.
-</br>
+<br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845608-18c60380-ce17-11e8-8124-ec7ca677a21d.jpg"></br>
 Figure 11 Downloaded MySQL deb file Installation
-</div>
+</div><br/><br/>
 
-</br>
-The downloaded deb file is installed by using "dpkg" command. For the next step, select MySQL Server (mysql-5.7) in the Select MySQL Version screen, then select Apply to proceed.</br>
+
+The downloaded deb file is installed by using "dpkg" command. For the next step, select MySQL Server (mysql-5.7) in the Select MySQL Version screen, then select Apply to proceed.<br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845824-1617de00-ce18-11e8-8de6-86c098700314.jpg"></br>
 Figure 12 MySQL installation procedures
-</div>
-</br>
+</div><br/><br/>
 
-Updating the installation package list can be done by typing "sudo apt-get update" command. And type "sudo apt-get install mysql-server". The root password will be displayed when you proceed the installation. This password is necessary for interworking with Mobius in the future, so you must remember to set the password.</br>
+Updating the installation package list can be done by typing "sudo apt-get update" command. And type "sudo apt-get install mysql-server". The root password will be displayed when you proceed the installation. This password is necessary for interworking with Mobius in the future, so you must remember to set the password.<br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845853-36479d00-ce18-11e8-9ba7-18fe260fcb5d.jpg"></br>
 Figure 13 Check MySQL version
-</div></br>
+</div><br/><br/>
 
-You can check whether the version of MySQL installed is version 5.7 or not by using *"mysql -version"* command.</br>
+You can check whether the version of MySQL installed is version 5.7 or not by using *"mysql -version"* command.<br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845929-7d359280-ce18-11e8-8f37-db49da2b79ff.jpg"></br>
-Figure 14 Check the execution MySQL</div></br>
+Figure 14 Check the execution MySQL</div><br/><br/>
 
 MySQL will run automatically when the installation is complete. However, you can check the execution of MySQL by typing the command *"sudo service mysql status"*.
-</br>
+<br/>
 
 By this, we have installed MySQL successfully and then we have to configure the MySQL in terms of creation of a database for Mobius. In [OCEAN alliance](http://developers.iotocean.org/) website download page, the MySQL database file can be downloaded to use. How to download and import the file will be explained later.
 </br>
@@ -182,43 +181,43 @@ By this, we have installed MySQL successfully and then we have to configure the 
 
 ### 2.2.2. MQTT Server Installation </br>
 Mobius enables IoT devices to communicate with MQTT server through MQTT protocol. To use this function, an MQTT broker needs to be installed. We recommend using open source MQTT broker Mosquitto server. Note: MQTT protocol can optionally support, if users are not implement MQTT functionalities, “installation of MQTT server” step can be ignored. In addition, the installation process requires installing the version of MQTT supported by Linux.
-</br>
+<br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846070-22e90180-ce19-11e8-90a5-e53b3032dee1.jpg"></br>
 Figure 15 Mosquitto Introduction
 </div>
-</br>
+<br/><br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846102-46ac4780-ce19-11e8-9bb3-0efe94d01d80.jpg"></br>
 Figure 16 Mosquitto installation
 </div>
-</br>
+<br/><br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846131-67749d00-ce19-11e8-8a99-09e006eefd98.jpg"></br>
 Figure 17 Mosquitto-clients installation
 </div>
-</br>
+<br/><br/>
 
 Windows mosquitto can only be downloaded and installed from the homepage, but in Linux, mosquitto and mosquitto-clients must be installed separately.
 It is installed through the command *"sudo apt-get install mosquitto"* and *"sudo apt-get install mosquitto-clients"*.
-</br>
+<br/><br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846177-9ee34980-ce19-11e8-9602-358f29e899ae.jpg"></br>
 Figure 18 Check Mosquitto version
 </div>
-</br>
+<br/><br/>
 
 Check the installed version of mosquito through the "mosquitto -v" command.
-</br>
+<br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846214-c20df900-ce19-11e8-8e8d-e109476d283c.jpg"></br>
 Figure 19 Mosquitto broker test
-</div></br><br/>
+</div><br/><br/>
 
 After installed Mosquitto broker, we can test whether the Mosquitto broker works properly or not as follows: <br/>
 <br/>
@@ -228,7 +227,7 @@ Step -1: Subscription test <br/>
 <br/>
 Step -2: Notification test <br/>
 ②	Open the Terminal Command and input command as below <br/>
-*mosquitto_pub -h localhost -t /mytopic/1 -m "Hello MQTT test"*</br>
+*mosquitto_pub -h localhost -t /mytopic/1 -m "Hello MQTT test"*<br/>
 
 
 
