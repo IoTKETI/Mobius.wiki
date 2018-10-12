@@ -67,3 +67,17 @@ For protocol binding support, Mobius has MQTT broker, CoAP server, WebSocket ser
 Figure 6 Mobius platform S/W architecture
 </div>
 
+### 1.2.5. Mobius Platform S/W Architecture </br>
+The figure below shows the Mobius Node JS source directory. For the detailed functions and roles for each Node JS file, please refer to the Table 1.
+</br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46843678-eadcc100-ce0e-11e8-85bd-526777ac89d6.GIF"></br>
+Figure 7 Mobius Node JS source code directory
+</div>
+
+<div align="center">
+Table 1 Function Reference Table for Node JS Files
+</div>
+
+
