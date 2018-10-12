@@ -125,4 +125,20 @@ Figure 8 Mobius server installation procedures
 </div>
 
 ## 2.2.	Pre-requisites Installation (Linux) </br>
-### 2.2.1. MySQL Installation
+### 2.2.1. MySQL Installation </br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845398-4fe7e500-ce16-11e8-980a-4cb07eb20e07.jpg"></br>
+Figure 9 MySQL Introduction
+</div>
+
+Mobius server platform stores the data uploaded from devices into MySQL database. MySQL is an open source RDBMS and the installation procedures are introduced as follows:
+</br>
+
+
+
+
+
+
+
+
