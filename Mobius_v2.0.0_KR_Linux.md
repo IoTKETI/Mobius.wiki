@@ -282,6 +282,13 @@ Figure 22 Node js 버전 확인
 Mobius Platform은 GitHub를 통해 Mobius 서버 플랫폼 소스를 공개하고 있다. Mobius 서버 플랫폼 압축 파일을 다운로드 받은 후, 제공된 매뉴얼에 따라 Port 정보 등의 Configuration 정보를 설정한다.
 <br/>
 
+### 2.3.1. 다운로드 및 모듈 설치 <br/>
+
+Mobius 설치 파일은 OCEAN Alliance에서 제공하는 GitHub에 접속하여 아래와 같이 Mobius 서버 파일을 다운로드한다. 
+<br/><br/>
+https://github.com/IoTKETI/Mobius
+<br/><br/>
+
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848321-1918cb80-ce24-11e8-8cb8-c1132a1760c4.jpg"></br>
 Figure 23 GitHub에서 Mobius 다운로드
@@ -311,10 +318,147 @@ Figure 25 *npm install* 커맨드 실행 - 추가 node.js 모듈 설치
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848401-92182300-ce24-11e8-9072-a00c4d282735.jpg"></br>
-Figure 26 A node_modules folder created in unzipped source folder
+Figure 26 압축 해제한 소스 폴더에 생성된 node_modules 폴더
+</div>
+<br/><br/>
+
+이렇게 설치가 되면 다음 그림과 같이 node_modules 폴더가 생긴 것을 볼 수 있다.
+이제 모듈 설치가 끝났으니 다음과 같이 “node mobius.js”를 실행하면 Mobius 서버 플랫폼 설치가 완료된다.
+<br/>
+
+### 2.3.2. mobiusdb 데이터베이스 생성(Linux) <br/>
+
+다운로드 받은 Mobius 소스코드 디렉토리안에 있는 Mobius 디렉토리에 mobiusdb.sql 파일이 있다 이 파일을 통해 데이터베이스를 구성한다.
+<br/>
+
+
+
+
+
+
+
+# 3.    Running Mobius Server
+## 3.1.    Runtime Environment Configuration </br>
+
+A configuration file *conf.json* is included in the unzipped folder of Mobius package. User can customize the communication port *csebaseport* for CSEBase which is the root of all resources to be created in the hierarchical structure in Mobius server, and the MySQL database connection password *dbpass* as shown in Figure 27. These configurations are required to guarantee that the Mobius server is accessible from the CSEBase port and MySQL database with the configured password. In addition, there are configuration data included in *mobius.js* module file as shown in Figure 28.
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848502-30a48400-ce25-11e8-9476-54a68caa2505.jpg"></br>
+Figure 27 Mobius-YT server configuration file
 </div>
 <br/>
 
-By this, we have installed all required software and modules to run Mobius server. Users can run node mobius.js on the command line to activate the Mobius server. The installation of Mobius server is almost done and only a few configurations are left.
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848538-69dcf400-ce25-11e8-9606-16c0eb255e64.jpg"></br>
+Figure 28 Other configuration data in main code file
+</div>
 <br/>
 
+By this, we have done all installation and configurations for the Mobius server platform.
+<br/>
+
+## 3.2.    Running Mobius Server <br/>
+Now users can run node *mobius.js* command to run Mobius server and it runs as shown in Figure 29.
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848571-a1e43700-ce25-11e8-8ebc-d72b5d4c8db3.jpg"></br>
+Figure 29 Running Mobius server platform
+</div>
+<br/>
+
+## 3.3.    Test <br/>
+### 3.3.1. oneM2MBrowser <br/>
+Refer to the oneM2MBrowser manual from OCEAN webpage.
+<br/>
+http://iotocean.org/archives/module/onem2mbrower
+<br/>
+
+### 3.3.2. Postman <br/>
+The Mobius server accepts valid HTTP request in terms of POST, GET, PUT and DELETE request following oneM2M service primitives. In this session, we provide several examples to test against the installed Mobius server platform using Postman Rest Client (hereafter short for Postman). Postman is a Google Chrome extension which you can use to easily test Web API methods. It can also be used against 3rd party APIs. We use Postman to test Mobius APIs.
+<br/>
+Users can install Postman through Google Chrome web browser. Go to the Chrome Settings option and it brings you to the Chrome Extension (plugins) page where there is a ‘Get more extensions’ option through which more extensions can be downloaded as shown as Figure 30.
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848646-043d3780-ce26-11e8-962c-182a1f85645f.JPG"></br>
+Figure 30 Download Postman REST Client
+</div>
+<br/>
+
+Postman provides an user interface to specify request headers and request body (if any). To simplify the test of Mobius API, we provide a collection of Postman script written for testing Mobius API. The Postman script is represented as a json file can be downloaded from OCEAN or GitHub. After download the Postman script, open the Postman and import the script as shown as Figure 31.
+<br/>
+
+①    In ‘Collections’ view, a group of Postman scripts are listed<br/>
+②    Click ‘Import’ button and <br/>
+③    browse the downloaded script from the saved directory then the Postman script can be automatically added into the collections list.<br/>
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848696-45cde280-ce26-11e8-916c-3ce6c32608da.jpg"></br>
+Figure 31 Import Postman Script
+</div>
+<br/>
+
+If the Postman script is imported successfully, a new collection will be displayed at the top of collections list shown as Figure 32. The script is designed to test Mobius-YT API in terms of oneM2M CREATE, RETRIEVE, UPDATE, and DELETE operations for oneM2M primitives represented in XML and JSON serializations.
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848715-672ece80-ce26-11e8-84a3-2043571d9b6b.jpg"></br>
+Figure 32 A list of imported Postman Scripts
+</div>
+<br/>
+
+To access to the Mobius-YT server, the access configurations in terms of host and port, as well as the CSEBase name for the Mobius server, need to be configured in Postman environment. To this end, go to the setting and select the ‘Manage Environments’ option in the options list then it pops a window where lists all existing configured environments as shown as Figure 33. A user can edit existing or add a new environment by clicking ‘Add’ at the right bottom and in the popped window input Mobius server access configurations in terms of host and CSEBase name as shown as Figure 35.
+<br/>
+
+①    Name the new environment, e.g. Mobius_config<br/>
+②    {{mp_url}}: specify the host and port number of Mobius server<br/>
+③    {{cb}}: specify CSEBase name of Mobius server<br/>
+④    Apply the changes<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848778-bbd24980-ce26-11e8-9ac5-0303a62d8523.JPG"></br>
+Figure 33 Manage Postman Environment
+</div>
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46849055-6ac35500-ce28-11e8-9c2c-4d4ec8f2c534.JPG"></br>
+Figure 34 Add a new Environment with host and CSEBase information
+</div>
+<br/>
+
+Besides, there is another way to get the Postman environment, i.e. import directly an environment (POSTMAN Environment Script) that can be downloaded from OCEAN or GitHub.<br/>
+After downloading the Postman environment script, import into Postman following steps as shown as Figure 35.<br/>
+①    Click ‘Import’ and then pops up a window to choose files<br/>
+②    Browse the downloaded Postman environment script from the saved directory<br/>
+③    After imported successfully, you can see a new environment is added in the Manage Environments list<br/>
+
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848912-8417d180-ce27-11e8-8d91-b5c7613ddaa9.jpg"></br>
+Figure 35 Import Postman Environment Script
+</div>
+<br/>
+
+To demonstrate how to use Postman to test Mobius API in case users don’t know how to use Postman. If you are familiar with Postman, just skip this.<br/><br/>
+
+Here we demonstrate CSEBase RETRIEVE request which try to retrieve the CSEBase information from Mobius server. Mapping to REST request, <br/>
+①    To use HTTP GET method<br/>
+②    Specify the Mobius server access URL <br/>
+③    Specify HTTP Headers (at least mandatory headers)<br/>
+④    Send request to Mobius server<br/>
+⑤    Check the response status code: 200 OK indicates request was accepted and response is returned successfully<br/>
+⑥    Check the returned CSEBase information<br/>
+
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848950-b3c6d980-ce27-11e8-8313-be6ea055a39f.jpg"></br>
+Figure 36 Demo capture of CSEBase RETRIEVE Test
+</div>
+<br/>
+
+Users can test other scripts to deep understand the Mobius server API and we recommend to refer to Mobius REST Reference API User Guide to use and extend Mobius to apply with user-customized services.<br/>
