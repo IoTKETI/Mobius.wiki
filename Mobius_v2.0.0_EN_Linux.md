@@ -113,4 +113,7 @@ Table 1 Function Reference Table for Node JS Files
 |**mobius/tsi.js** | It contains functions to parse timeSeriesInstance request. |
 
 
+# 2. Mobius Server Platform Installation
+## 2.1.	Introduction </br>
+
 
