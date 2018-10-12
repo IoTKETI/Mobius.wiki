@@ -179,7 +179,7 @@ Figure 14 Check the execution MySQL
 MySQL will run automatically when the installation is complete. However, you can check the execution of MySQL by typing the command *"sudo service mysql status"*.
 </br>
 
-By this, we have installed MySQL successfully and then we have to configure the MySQL in terms of creation of a database for Mobius. In OCEAN alliance website download page, the MySQL database file can be downloaded to use. How to download and import the file will be explained later.
+By this, we have installed MySQL successfully and then we have to configure the MySQL in terms of creation of a database for Mobius. In [OCEAN alliance](http://developers.iotocean.org/) website download page, the MySQL database file can be downloaded to use. How to download and import the file will be explained later.
 </br>
 
 
