@@ -310,7 +310,7 @@ A configuration file *conf.json* is included in the unzipped folder of Mobius pa
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848502-30a48400-ce25-11e8-9476-54a68caa2505.jpg"></br>
-Figure 27 Mobius-YT server configuration file
+Figure 27 Mobius server configuration file
 </div>
 <br/>
 
@@ -366,7 +366,7 @@ Figure 31 Import Postman Script
 </div>
 <br/>
 
-If the Postman script is imported successfully, a new collection will be displayed at the top of collections list shown as Figure 32. The script is designed to test Mobius-YT API in terms of oneM2M CREATE, RETRIEVE, UPDATE, and DELETE operations for oneM2M primitives represented in XML and JSON serializations.
+If the Postman script is imported successfully, a new collection will be displayed at the top of collections list shown as Figure 32. The script is designed to test Mobius API in terms of oneM2M CREATE, RETRIEVE, UPDATE, and DELETE operations for oneM2M primitives represented in XML and JSON serializations.
 <br/>
 
 <div align="center">
@@ -375,7 +375,7 @@ Figure 32 A list of imported Postman Scripts
 </div>
 <br/>
 
-To access to the Mobius-YT server, the access configurations in terms of host and port, as well as the CSEBase name for the Mobius server, need to be configured in Postman environment. To this end, go to the setting and select the ‘Manage Environments’ option in the options list then it pops a window where lists all existing configured environments as shown as Figure 33. A user can edit existing or add a new environment by clicking ‘Add’ at the right bottom and in the popped window input Mobius server access configurations in terms of host and CSEBase name as shown as Figure 35.
+To access Mobius server, the access configurations in terms of host and port, as well as the CSEBase name for the Mobius server, need to be configured in Postman environment. To this end, go to the setting and select the ‘Manage Environments’ option in the options list then it pops a window where lists all existing configured environments as shown as Figure 33. A user can edit existing or add a new environment by clicking ‘Add’ at the right bottom and in the popped window input Mobius server access configurations in terms of host and CSEBase name as shown as Figure 35.
 <br/>
 
 ①	Name the new environment, e.g. Mobius_config<br/>
