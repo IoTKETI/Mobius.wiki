@@ -219,8 +219,7 @@ Check the installed version of mosquito through the "mosquitto -v" command.
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846214-c20df900-ce19-11e8-8e8d-e109476d283c.jpg"></br>
 Figure 19 Mosquitto broker test
-</div>
-</br>
+</div></br><br/>
 
 After installed Mosquitto broker, we can test whether the Mosquitto broker works properly or not as follows: <br/>
 <br/>
