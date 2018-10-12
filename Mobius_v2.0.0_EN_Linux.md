@@ -10,7 +10,7 @@ Figure 1 oneM2M complied Mobius platform architecture
 </div>
 
 </br>
-Mobius platform provides a series of REST APIs for protocol HTTP, MQTT, CoAP and WebSocket to connect IoT devices together and implements interaction between each other through Mobius as shown as Figure 2. APIs for the creation and retrieval of oneM2M resources are also provided to simplify the procedures of data management. </br>
+Mobius platform provides a series of REST APIs for protocol HTTP, MQTT, CoAP and WebSocket to connect IoT devices together and implements interaction between each other through Mobius as shown as Figure 2. APIs for creation and retrieval of oneM2M resources are also provided to simplify the procedures of data management. </br>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46842812-c2eb5e80-ce0a-11e8-8317-5c52e5f89173.gif"></br>
@@ -45,6 +45,18 @@ The call flows as shown as Figure 4 indicates the communications and interaction
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46843376-6a699080-ce0d-11e8-9d11-0becd38e9dd8.gif"></br>
 Figure 4 Mobius interaction with IoT devices and applications
 </div>
+</br>
+
+### 1.2.3. Mobius Platform Components </br>
+
+Mobius server consists of HTTP, CoAP, MQTT, WebSocket server and MySQL DBMS while IoT applications implement HTTP, CoAP and/or MQTT clients in order to communicate with Mobius server.
+</br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46843528-40649e00-ce0e-11e8-916a-f3c67819b51a.gif"></br>
+Figure 5 Mobius platform components
+</div>
+
 
 
 
