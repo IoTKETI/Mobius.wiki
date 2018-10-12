@@ -229,6 +229,14 @@ Step -2: Notification test <br/>
 ②	Open the Terminal Command and input command as below <br/>
 *mosquitto_pub -h localhost -t /mytopic/1 -m "Hello MQTT test"*<br/>
 
+<br/><br/>
+
+
+### 2.2.3. Node JS Installation <br/>
+
+Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. In contrast to multi-thread based servers, node.js operates on a single thread using non-blocking I/O calls and it allows to support tens of thousands of concurrent connections. With node.js, users don’t need to worry about the dead-locking of processes because almost no function in node.js directly performs I/O. So there is no locking problem at all and therefore, scalable systems can be reasonably developed through node.js. 
+<br/>
+Node.js was originally written by developer Ryan Dahl in 2009 and distributed as an open source. Currently a diverse of modules developed from contributors are included such as covering file system I/O, networking, binary data (buffers), cryptography and data streams. <br/>
 
 
 
