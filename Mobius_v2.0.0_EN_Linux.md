@@ -390,7 +390,7 @@ Figure 33 Manage Postman Environment
 <br/>
 
 <div align="center">
-<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848874-47e47100-ce27-11e8-9846-eb2cb6b3a809.JPG"></br>
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46849055-6ac35500-ce28-11e8-9c2c-4d4ec8f2c534.JPG"></br>
 Figure 34 Add a new Environment with host and CSEBase information
 </div>
 <br/>
