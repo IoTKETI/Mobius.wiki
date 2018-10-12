@@ -56,66 +56,83 @@ Mobius Platform은 디바이스와 어플리케이션을 연결하며, 디바이
 Figure 5 Mobius 서버 플랫폼 시스템 구성
 </div>
 
-### 1.2.4. Mobius Platform S/W Architecture </br>
+### 1.2.4. Mobius 서버 플랫폼 S/W 아키텍처 </br>
 
-For protocol binding support, Mobius has MQTT broker, CoAP server, WebSocket server that is bound to HTTP server internally. For example, MQTT protocol binding is supported by implementing MQTT to HTTP proxy. CoAP and WebSocket are designed in the same way. Mainly it consists of requester and responder. The requester contains the DB access component. Every HTTP request is go through requester component, parser, actor and then create SQL query to data access (e.g. retrieval, discovery) with DB connector. When it gets access result, the responder creates the response in XML, JSON or CBOR serialization.
+Mobius는 Node JS를 기반으로 JavaScript 언어로 개발되었다. DB는 MySQL을 지원하고 있으며 통신 프로토콜은 HTTP, MQTT, CoAP, WebSocket을 지원한다. 아래는 Mobius의 소프트웨어 아키텍처를 나타낸다.
 <br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46843567-7dc92b80-ce0e-11e8-8d03-c6181e9e422c.gif"></br>
-Figure 6 Mobius platform S/W architecture
+Figure 6 Mobius S/W 아키텍처
 </div>
+<br/>
 
-### 1.2.5. Mobius Platform S/W Architecture </br>
-The figure below shows the Mobius Node JS source directory. For the detailed functions and roles for each Node JS file, please refer to the Table 1.
+위의 Mobius SW 아키텍처는 컴포넌트 개념의 기능 아키텍처를 나타낸다. Mobius 플랫폼은 기본적으로 http 서버를 중심으로 MQTT Broker, COAP Server, WebSocket Server가 구축된다. 위의 그림처럼 MQTT의 경우 내부적으로 MQTT  HTTP로 변환하는 proxy를 구현하여 MQTT를 지원하고 있고 COAP과 WebSocket도 같은 구조로 구현되어 있다. Mobius는 requester와 responder크게 두부분으로 구성되고 requester는 DB 엑세스를 위한 컴포넌트를 포함하고 있다. 모든 HTTP request 요청은 requestor 컴포넌트로 전달되고 parser – actor를 거쳐 실제 데이터베이스에 데이터를 엑세스하는 sql문을 만들고 db connector를 통해 데이터를 생성하거나 조회, 검색을 수행한다. DB 데이터 엑세스 결과가 나오면 request에 대한 응답으로 xml, json, cbor의 데이터 포맷을 결정하고 responder에 의해 처리된다.
+<br/>
+Mobius는 윈도우 파일 탐색기와 같은 트리 형태의 리소스 체계를 가지고 이를 지원하고 있다. 리소스 체계는 파일 탐색기의 폴더를 접근하는 것처럼 각 Resource는 Resource 를 접근할 수 있는 URI와 그대로 매핑된다. 예를 들어 IN-CSE 밑에, AE 밑에, container 밑의 데이터를 접근하는 URL은 아래와 같다.
+<br/>
+http://hostname:port/IN-CSE_name/AE_name/container_name/contentInstance_name
+<br/>
+
+이처럼 모든 리소스는 위와 같은 방법으로 접근할 수 있으며 POST, GET, PUT, DELETE http method를 통해 생성, 조회, 업데이트, 삭제 동작을 수행할 수 있다. (OCEAN의 API 문서 참조)<br/>
+Container 밑에 container를 생성할 수 있고 현재 URL의 깊이는 제한하고 있지 않다.
+<br/>
+
+
+### 1.2.5. Mobius 서버 디렉토리 구조 </br>
+다음 그림은 Mobius 플랫폼의 디렉토리 구조를 나타낸다.
 <br/>
 
 <div align="center">
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46843744-27102180-ce0f-11e8-8712-b5d1f7346566.GIF"><br/>
 
-Figure 7 Mobius Node JS source code directory
 </div>
 <br/>
 
+Mobius 폴더 구조는 크게 mobius 폴더와 mobius.js, app.js, pxy_mqtt.js, pxy_coap.js, pxy_ws.js, wdt.js, conf.json, package.json, openssl key files로 구성된다. mobius 폴더에는 다시 여러 개의 소스 파일로 구성되어 있고 이중에서 특정 역할을 수행하는 db_action.js, fopt.js, resource.js, responder.js, security.js, sgn.js, sql_action.js, ts_agent.js 소스 파일과 단순 리소스 관련 기능을 수행하는 소스파일로 구성되어 있다. 각 파일에 대한 구체적 기능 및 역할은 아래 표와 같다.
+<br/>
+
 <div align="center">
-Table 1 Function Reference Table for Node JS Files
+Table 1 Mobius 폴더 구조의 구체적 기능 및 역할
 </div>
 
-|  <center>**Source File**</center> |  <center>**Role and Function**</center> |
+|  <center>**소스파일**</center> |  <center>**기능 및 역할**</center> |
 |:--------|:--------|
-|**mobius.js** | This file initiates Mobius server and helps loading main Node JS files. It also contains configuration parameters for Mobius server such as defaultbodytype indicating the serialization, usecsetype indicating CSE type (either IN-CSE, MN-CSE or ASN-CSE), usecsebase indicating CSEBase name, usecseid indicating CSEID, usedbhost indicating the host address, and usedbpass indicating the password for MySQL etc. Users can modify those configuration parameters. |
-|**app.js** | This file acts as role of flow router and it is the main code running Mobius server. <br/> ①    It handles initial processing of received packets. <br/> ②    It initiates HTTP server with ‘listening’ mode to wait for HTTP requests target to the Mobius HTTP server. </br> ③    It handles the parsing of URL of packets and evaluate the correctness of the request body resulted of parsing. It then sends the request to resource.js to continue the processing if the request is valid one, otherwise throws exceptions. </br> This file also implements the server clustering algorithms to improve the performance of HTTP server.|
-|**mobius/resource.js** | It is core file to process the CREATE, RETRIEVE, UPDATE, DELETE, NOTIFY and DISCOVERY operations for oneM2M resource primitives. This file undertakes the processing of parsed request URI and request body received from app.js according to the corresponding operation. It converts the data into a format to process the data and connect to mysql database. The mysql database is initialized and handled by db_action.js and sql_action.js module. |
-|**mobius/responder.js** |It is responsible for handling the response process. It receives processing results from app.js and resource.js modules and generates responses from the processing results following the format requested by originator either XML or JSON serialization. |
-|**mobius/db_action.js** | This file contains parameters used to connect and access to the database and parameters for returning response results from the database. |
-|**mobius/sql_action.js** | This file contains functions to receive data and parameters required for a series of database operations and functions to call db_action.js module to return data from database. |
-|**mobius/sgn.js** | This module file is responsible for checking the existence of <subscription> child resource under the requested target resource. If it exists, the module checks the event type and retrieves the field value of attribute notificationUril. Then it generates and sends a notification message to the address indicated by field value of attribute notificationUril.  |
-|**mobius/security.js** | This file contains functions to check the access privileges of originators for a requested resource when the resource applies with <accessControlPolicy> resource. The originator ID is abstracted from request header field of X-M2M-Origin. The process checks the access right of current originator ID to a target resource and responds with ACESS_DENIED error when the originator ID has no privileges to access to the resource. |
-|**mobius/fopt.js** | This file contains function to handle operations target to <fanOutPoint> virtual resource of a <group> resource. It transmits operation request to all group members contained in <group> resource and aggregates responses from all group members into an aggregated response. |
-|**mobius/ts_agent.js** | This file contains functions to manage <timeSeriesInstance> resource. It monitors the missing data in the <timeSeriesInstance> resource and then stores the missing data. |
-|**pxymqtt.js** | This file contains functions implementing mqtt proxying function to handle mqtt protocol messages with http protocol module as following procedures: ①    It creates a oneM2M mqtt topic with configuration information of Mobius server and then subscribe to the topic to receive mqtt requests targeted to this topic later; ②     Whenever receiving mqtt protocol messages, it generates and sends a http request wrapping mqtt request message to Mobius server and waits for http response from Mobius server. It then abstracts http response and generates a mqtt response message correspondingly. ③    It responds with mqtt protocol message. |
-|**pxy_coap.js** | This file contains functions implementing coap proxying function to handle coap protocol messages with http protocol module. |
-|**pxy_ws.js** | This file contains functions implementing websocket proxying function to handle websocket protocol messages with http protocol module. |
-|**mobius/acp.js** | It contains functions to parse accessControlPolicy request. The accessControlPolicy resource is used to manage the access control privileges to resources that apply with access control policy |
-|**mobius/ae.js** | It contains functions to parse AE request |
-|**mobius/cb.js** | It contains functions to parse CSEBase request. The CSEBase resource contains configuration information of Mobius server |
-|**mobius/cin.js** | It contains functions to parse contentInstance request  |
-|**mobius/cnt.js** | It contains functions to parse container request |
-|**mobius/csr.js** | It contains functions to parse remoteCSE request |
-|**mobius/grp.js** | It contains functions to parse group request |
-|**mobius/lcp.js** | It contains functions to parse locationPolicy request |
-|**mobius/mms.js** | It contains functions to parse multimediaSession request |
-|**mobius/mn.js** | It contains functions to register this CSE to the other CSE. |
-|**mobius/sd.js** | It contains functions to parse semanticDescriptor request |
-|**mobius/sub.js** | It contains functions to parse subscription request. |
-|**mobius/ts.js** | It contains functions to parse timeSeries request. |
-|**mobius/tsi.js** | It contains functions to parse timeSeriesInstance request. |
+|**mobius.js** | mobius를 실행하는 파일로써 Mobius 구동을 위한 설정 값들을 수정할 수 있다. 이 파일을 통해 Mobius의 메인 코드를 로드한다.|
+|**app.js** | Mobius의 main 역할을 수행하는 파일로 Mobius로 들어오는 모든 패킷은 이 파일에서 제일 처음 처리한다. 이 파일에서 http 서버를 실행하고 Listen 하고 대기 한다. 이후 패킷이 들어오면 패킷의 타겟 url을 파싱하고 패킷의 body를 분석하여 정상적인 패킷인지 아닌지를 판단하고, 정상적인 패킷으로 판단되면 해당 동작을 수행하는 resource.js로 전달한다. 오류 패킷일 경우 responder.js를 통해 오류를 리턴한다. <br/>이 파일에서 http 서버는 서버가 실행될 때 서버 성능을 개선하기 위해 클러스터링을 통해 서버를 실행하도록 구현한 것이다.
+|
+|**mobius/resource.js** | 이 파일은 mobius가 지원하는 모든 리소스에 대해 create, retrieve, update, delete, notify, discovery를 수행하는 코어 파일이다. app.js에서 검증된 url, body에 대해 해당되는 method에 따라 내부적으로 처리하는 포맷으로 변환하고 실제 데이터베이스 연동작업을 수행한다. 데이터 베이스 동작은 db_action.js와 sql_action.js를 통해 수행된다. |
+|**mobius/responder.js** |이 파일은 요청받은 request 패킷에 대해 app.js, resource.js 에 의해 처리된 결과를 response 하는 역할을 수행한다. response 할 때 응답할 데이터를 json, xml 포맷에 맞게 변형한 후 response 한다. |
+|**mobius/db_action.js** | 실제 데이터베이스와 연결하고 데이터베이스에 접근하여 결과를 리턴하는 함수를 포함하는 파일이다. |
+|**mobius/sql_action.js** | 이 파일은 데이터베이스를 Mobius 동작에 필요한 데이터를 얻기위한 sql문을 만들고 이를 db_action.js의 함수를 통해 데이터베데이터부터 데이터를 리턴받아 전달하는 역할을 수행한다.  |
+|**mobius/sgn.js** | 이 파일은 타겟 리소스에 subscription이 차일드로 존재하는지 체크하고 subscription이 존재하면 해당 이벤트를 체크하고 subscription의 notificationUri attribute 정보를 바탕으로 request 메시지를 만들어 전송하는 (notification 전송) 역할을 수행한다.  |
+|**mobius/security.js** | 이 파일은 타겟 리소스에 대한 accessControlPolicy를 체킹하여 request 요청에 대해 reject를 할 것인지 허용할 것인지를 판단한다. request 패킷의 X-M2M-Origin 헤더에 포함되어 있는 id 값을 가지고 타겟 리소스에 연결되어 있는 accessControlPolicy 리소스를 확인하여 이 id에 접근 권한이 있는지 확인한다. |
+|**mobius/fopt.js** | group 리소스에 대한 fanOutPoint 리소스에 대한 처리를 담당한다. fanOutPoint 리소스는 virtual 리소스로써 group 리소스에 포함된 멤버들 모두에게 요청받은 패킷을 전달하고 그 결과를 모아서 요청자에게 response 한다. |
+|**mobius/ts_agent.js** | 이 파일은 timeSeriesInstance 리소스를 관리하는 역할로써 timeSeriesInstance 중에서 missing 되는 데이터들을 주기적으로 모니터링하여 missing 데이터들을 저장한다. |
+|**pxymqtt.js** | 이 파일은 websocket to http binding 하는 파일로써 websocket 데이터를 처리하는 파일이다. 시작될 때 websocket 서버를 생성하고 이후 websocket 데이터가 수신되면 이를 http 패킷으로 변환해서 Mobius로 전달하고 Mobius로부터 response을 받으면 이를 다시 websocket 패킷으로 만들어 websocket으로 response 한다. |
+|**pxy_coap.js** | 이 파일은 coap to http binding 하는 파일로써 coap 데이터를 처리하는 파일이다. 시작될 때 coap 서버를 생성하고 이후 coap 데이터가 수신되면 이를 http 패킷으로 만들어서 Mobius로 전달하고 response을 받으면 이를 다시 coap 패킷으로 만들어 coap 으로 response 한다. |
+|**pxy_ws.js** | 이 파일은 websocket to http binding 하는 파일로써 websocket 데이터를 처리하는 파일이다. 시작될 때 websocket 서버를 생성하고 이후 websocket 데이터가 수신되면 이를 http 패킷으로 변환해서 Mobius로 전달하고 Mobius로부터 response을 받으면 이를 다시 websocket 패킷으로 만들어 websocket으로 response 한다. |
+|**mobius/acp.js** | accessControlPolicy 리소스 파일 – 접근제어 관련 리소스 |
+|**mobius/ae.js** | AE 리소스 파일 |
+|**mobius/cb.js** | CSEBase 리소스 파일 - Mobius 자신의 정보를 가진다. |
+|**mobius/cin.js** | contentInstance 리소스 파일 – 실제 데이터가 여기에 저장된다.  |
+|**mobius/cnt.js** | container 리소스 파일 |
+|**mobius/csr.js** | remoteCSE 리소스 파일 |
+|**mobius/grp.js** | group 리소스 파일 |
+|**mobius/lcp.js** | locationPolicy 리소스 파일 |
+|**mobius/mms.js** | multimediaSession 리소스 파일 |
+|**mobius/sd.js** | semanticDescriptor 리소스 파일 |
+|**mobius/sub.js** | subscription 리소스 파일 |
+|**mobius/ts.js** | timeSeries 리소스 파일 |
+|**mobius/tsi.js** | timeSeriesInstance 리소스 파일 |
+|**mobius/req.js** | request 리소스 파일 – nonblocking 기능 지원 |
+|**mobius/nod.js** | node 리소스 파일 |
+|**mobius/mgo.js** | mgmtObj 리소스 파일 |
 
+# 2. Mobius 서버 플랫폼 설치
+## 2.1. 설치개요 </br>
 
-# 2. Mobius Server Platform Installation
-## 2.1.    Introduction </br>
-
-Mobius Yellow Turtle server platform deploys MySQL DBMS as a database so MySQL is required to be installed as a basic and then MQTT server and Mobius server have to install one by one. Note that it is unnecessary to install MQTT server if MQTT protocol and MQTT related functions are not supported.
+Mobius Platform은 MySQL DBMS를 사용한다. 먼저 MySQL을 설치하고 MQTT Broker, NodeJS 설치 순으로 설치를 하면 Mobius 서버 구동을 위한 환경이 완성 되고 이후 Mobius 서버를 설치하여 플랫폼 구축을 완료한다.
 </br>
 
 <div align="center">
