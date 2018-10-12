@@ -337,16 +337,32 @@ Figure 27 mobiusdb 데이터 베이스 생성
 </div>
 <br/>
 
+먼저 데이터베이스를 생성하기에 앞서 “sudo mysql –u root –p” 명령어를 입력하여 root 으로 로그인을 한다. 입력하면 패스워드를 입력하라는 메시지를 볼 수 있는데 Mysql을 설치할 때 생성했던 패스워드를 입력한다. 접속이 되면 “CREATE DATABASE mobiusdb;” 를 입력하여 데이터베이스를 생성한다. 생성이 되었는지 “SHOW DATABASES;”를 입력하면 확인할 수 있다. 
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46858831-2abf9a80-ce47-11e8-9d70-14be2a682ba4.jpg"></br>
+Figure 28 mobiusdb에 테이블 구성
+</div>
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46858913-517dd100-ce47-11e8-9f7c-a2d2a416fab6.jpg"></br>
+Figure 29 DB 테이블 생성 확인
+</div>
+<br/>
+
+DB에 정상적으로 테이블이 생성되었는지 확인을 위해 mysql에 로그인하여 “USE mobiusdb;” 를 입력하여 DB를 선택한다. 선택된 mobiusdb안에 “SHOW TABLES;”를 통해 테이블이 구성되어있는 것을 확인 수 있다. 
+<br/><br/>
 
 
+# 3.    Mobius 서버 플랫폼 구동
 
+Mobius 서버 설치까지 정상적으로 설치된 후 Mobius를 구동하기 전에 환경 설정을 해야 정상적으로 구동할 수 있다.
+<br/>
+<br/>
 
-
-
-
-
-# 3.    Running Mobius Server
-## 3.1.    Runtime Environment Configuration </br>
+## 3.1. 환경설정 </br>
 
 A configuration file *conf.json* is included in the unzipped folder of Mobius package. User can customize the communication port *csebaseport* for CSEBase which is the root of all resources to be created in the hierarchical structure in Mobius server, and the MySQL database connection password *dbpass* as shown in Figure 27. These configurations are required to guarantee that the Mobius server is accessible from the CSEBase port and MySQL database with the configured password. In addition, there are configuration data included in *mobius.js* module file as shown in Figure 28.
 <br/>
