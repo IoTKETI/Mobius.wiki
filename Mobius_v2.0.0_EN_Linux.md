@@ -57,6 +57,13 @@ Mobius server consists of HTTP, CoAP, MQTT, WebSocket server and MySQL DBMS whil
 Figure 5 Mobius platform components
 </div>
 
+### 1.2.4. Mobius Platform S/W Architecture </br>
 
+For protocol binding support, Mobius has MQTT broker, CoAP server, WebSocket server that is bound to HTTP server internally. For example, MQTT protocol binding is supported by implementing MQTT to HTTP proxy. CoAP and WebSocket are designed in the same way. Mainly it consists of requester and responder. The requester contains the DB access component. Every HTTP request is go through requester component, parser, actor and then create SQL query to data access (e.g. retrieval, discovery) with DB connector. When it gets access result, the responder creates the response in XML, JSON or CBOR serialization. 
+</br>
 
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46843567-7dc92b80-ce0e-11e8-8d03-c6181e9e422c.gif"></br>
+Figure 6 Mobius platform S/W architecture
+</div>
 
