@@ -331,6 +331,14 @@ Figure 26 압축 해제한 소스 폴더에 생성된 node_modules 폴더
 다운로드 받은 Mobius 소스코드 디렉토리안에 있는 Mobius 디렉토리에 mobiusdb.sql 파일이 있다 이 파일을 통해 데이터베이스를 구성한다.
 <br/>
 
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46858515-673ec680-ce46-11e8-9a95-9833012242da.jpg"></br>
+Figure 27 mobiusdb 데이터 베이스 생성
+</div>
+<br/>
+
+
+
 
 
 
