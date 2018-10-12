@@ -370,7 +370,7 @@ If the Postman script is imported successfully, a new collection will be display
 <br/>
 
 <div align="center">
-<img width="400" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848715-672ece80-ce26-11e8-84a3-2043571d9b6b.jpg"></br>
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848715-672ece80-ce26-11e8-84a3-2043571d9b6b.jpg"></br>
 Figure 32 A list of imported Postman Scripts
 </div>
 <br/>
