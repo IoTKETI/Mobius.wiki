@@ -18,7 +18,7 @@ Mobius platform provides a series of REST APIs for protocol HTTP, MQTT, CoAP and
 Figure 2 Interconnection between Mobius and IoT devices
 </div>
 
-# 
+
 ## 1.2. Mobius Platform </br>
 ### 1.2.1. Introduction </br>
 
