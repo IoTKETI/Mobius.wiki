@@ -33,7 +33,21 @@ The IoT server platform can be implemented using diverse programming languages a
 The Mobius server platform is compliant to oneM2M standards and supports HTTP, CoAP, MQTT and WebSocket bindings specified in oneM2M standards. The Mobius server platform implements oneM2M Infrastructure Node Common Services Entity (IN-CSE) with structured resource architectures and provides IoT services through RESTful APIs. The Mobius server platform uses MySQL DBMS for resources storage. </br>
 
 </br>
+# 
+## 
 ### 1.2.2. Mobius Platform Functionalities </br>
+
+Mobius Platform works as the middle bridge to enable the communications and interactions between IoT devices and IoT applications as following:
+①	The Mobius server accepts the uploaded data from authenticated IoT devices and stores the data into the MySQL DB;
+②	The authenticated IoT applications can retrieve the data stored in Mobius server using Mobius open APIs for monitoring purpose;
+③	The authenticated IoT applications are able to control remotely IoT devices that have already registered with Mobius server by sending control commands included in <contentInstance> resource. The Mobius server then executes control commands to the target devices.
+The call flows as shown as Figure 4 indicates the communications and interactions among devices, IoT applications and Mobius server.
+</br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46843376-6a699080-ce0d-11e8-9d11-0becd38e9dd8.gif"></br>
+Figure 4 Mobius interaction with IoT devices and applications
+</div>
 
 
 
