@@ -360,6 +360,73 @@ Postman provides an user interface to specify request headers and request body (
 ③	browse the downloaded script from the saved directory then the Postman script can be automatically added into the collections list.<br/>
 <br/>
 
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848696-45cde280-ce26-11e8-916c-3ce6c32608da.jpg"></br>
+Figure 31 Import Postman Script
+</div>
+<br/>
+
+If the Postman script is imported successfully, a new collection will be displayed at the top of collections list shown as Figure 32. The script is designed to test Mobius-YT API in terms of oneM2M CREATE, RETRIEVE, UPDATE, and DELETE operations for oneM2M primitives represented in XML and JSON serializations.
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848715-672ece80-ce26-11e8-84a3-2043571d9b6b.jpg"></br>
+Figure 32 A list of imported Postman Scripts
+</div>
+<br/>
+
+To access to the Mobius-YT server, the access configurations in terms of host and port, as well as the CSEBase name for the Mobius server, need to be configured in Postman environment. To this end, go to the setting and select the ‘Manage Environments’ option in the options list then it pops a window where lists all existing configured environments as shown as Figure 33. A user can edit existing or add a new environment by clicking ‘Add’ at the right bottom and in the popped window input Mobius server access configurations in terms of host and CSEBase name as shown as Figure 35.
+<br/>
+
+①	Name the new environment, e.g. Mobius_config<br/>
+②	{{mp_url}}: specify the host and port number of Mobius server<br/>
+③	{{cb}}: specify CSEBase name of Mobius server<br/>
+④	Apply the changes<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848778-bbd24980-ce26-11e8-9ac5-0303a62d8523.JPG"></br>
+Figure 33 Manage Postman Environment
+</div>
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848874-47e47100-ce27-11e8-9846-eb2cb6b3a809.JPG"></br>
+Figure 34 Add a new Environment with host and CSEBase information
+</div>
+<br/>
+
+Besides, there is another way to get the Postman environment, i.e. import directly an environment (POSTMAN Environment Script) that can be downloaded from OCEAN or GitHub.<br/>
+After downloading the Postman environment script, import into Postman following steps as shown as Figure 35.<br/>
+①	Click ‘Import’ and then pops up a window to choose files<br/>
+②	Browse the downloaded Postman environment script from the saved directory<br/>
+③	After imported successfully, you can see a new environment is added in the Manage Environments list<br/>
+
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848912-8417d180-ce27-11e8-8d91-b5c7613ddaa9.jpg"></br>
+Figure 35 Import Postman Environment Script
+</div>
+<br/>
+
+To demonstrate how to use Postman to test Mobius API in case users don’t know how to use Postman. If you are familiar with Postman, just skip this.<br/><br/>
+
+Here we demonstrate CSEBase RETRIEVE request which try to retrieve the CSEBase information from Mobius server. Mapping to REST request, <br/>
+①	To use HTTP GET method<br/>
+②	Specify the Mobius server access URL <br/>
+③	Specify HTTP Headers (at least mandatory headers)<br/>
+④	Send request to Mobius server<br/>
+⑤	Check the response status code: 200 OK indicates request was accepted and response is returned successfully<br/>
+⑥	Check the returned CSEBase information<br/>
+
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848950-b3c6d980-ce27-11e8-8313-be6ea055a39f.jpg"></br>
+Figure 36 Demo capture of CSEBase RETRIEVE Test
+</div>
+<br/>
+
+Users can test other scripts to deep understand the Mobius server API and we recommend to refer to Mobius REST Reference API User Guide to use and extend Mobius to apply with user-customized services.<br/>
 
 
 
