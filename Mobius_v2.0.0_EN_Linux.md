@@ -181,6 +181,33 @@ By this, we have installed MySQL successfully and then we have to configure the 
 </br>
 
 
+### 2.2.2. MQTT Server Installation </br>
+Mobius enables IoT devices to communicate with MQTT server through MQTT protocol. To use this function, an MQTT broker needs to be installed. We recommend using open source MQTT broker Mosquitto server. Note: MQTT protocol can optionally support, if users are not implement MQTT functionalities, “installation of MQTT server” step can be ignored. In addition, the installation process requires installing the version of MQTT supported by Linux.
+</br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846070-22e90180-ce19-11e8-90a5-e53b3032dee1.jpg"></br>
+Figure 15 Mosquitto Introduction
+</div>
+</br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846102-46ac4780-ce19-11e8-9bb3-0efe94d01d80.jpg"></br>
+Figure 16 Mosquitto installation
+</div>
+</br>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846131-67749d00-ce19-11e8-8a99-09e006eefd98.jpg"></br>
+Figure 17 Mosquitto-clients installation
+</div>
+</br>
+
+
+
+
+
+
 
 
 
