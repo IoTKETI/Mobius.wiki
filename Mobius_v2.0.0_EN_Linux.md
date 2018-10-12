@@ -3,11 +3,33 @@
 
 ## Introduction </br>
 
-Mobius Yellow Turtle server platform deploys MySQL DBMS as a database so MySQL is required to be installed as a basic and then MQTT server and Mobius server have to install one by one. Note that it is unnecessary to install MQTT server if MQTT protocol and MQTT related functions are not supported. </br>
+Mobius platform is a oneM2M compliant IoT server platform designed to offer diverse IoT services and functionalities such as smart devices control and management, and user management etc. Users can experience the IoT services through user IoT applications. Figure 1 shows the architecture of Mobius platform structured with oneM2M entities and reference points through which any two entities can communicate with each other. </br>
 
 <div align="center">
-<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36298285-b8b19712-133a-11e8-9b10-c153cdd61cc8.png"></br>
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46842646-af8bc380-ce09-11e8-97bc-705c65c43304.gif"></br>
 </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Pre-requisites Installation (Linux) </br>
 
