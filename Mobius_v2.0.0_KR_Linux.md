@@ -145,58 +145,55 @@ Figure 8 Mobius 서버 플랫폼 설치 개요
 ## 2.2.	Mobius 구동환경 구축 (Linux) <br/>
 ### 2.2.1. MySQL 설치 <br/>
 
-<div align="center">
-<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845398-4fe7e500-ce16-11e8-980a-4cb07eb20e07.jpg"><br/>
-Figure 9 MySQL Introduction
-</div><br/><br/>
-
-Mobius server platform stores the data uploaded from devices into MySQL database. MySQL is an open source RDBMS and the installation procedures are introduced as follows:
+Mobius는 데이터 저장 및 관리를 위해 MySQL DB를 기반으로 동작한다. 여기서는 오픈소스 RDBMS인 MySQL을 다운로드 받고 설치하는 방법에 대해 설명한다. Linux 버전은 14.04버전으로 진행하였다.
+<br/><br/>
+http://www.mysql.com
 <br/>
 
 <div align="center">
-<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845450-83c30a80-ce16-11e8-966d-0d37a741f219.jpg"></br>
-Figure 10 Download MySQL deb File
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845398-4fe7e500-ce16-11e8-980a-4cb07eb20e07.jpg"><br/>
+Figure 9 MySQL 소개
 </div><br/><br/>
 
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845450-83c30a80-ce16-11e8-966d-0d37a741f219.jpg"></br>
+Figure 10 MySQL deb 파일 다운로드
+</div><br/><br/>
 
-Different versions of MySQL are provided for downloading at below link:
-http://dev.mysql.com/downloads/mysql.
-
-MySQL 5.7 version can be installed with *"sudo apt-get install mysql-server"* command because Ubuntu version 16.04 or later is done without installing any additional package. Version 14.04 of Ubuntu requires that you download the deb file directly from the server and add it to the package installation list for MySQL 5.7 installation. The download will proceed through *"wget http://dev.mysql.com/get/mysql-apt-config_0.6.0-1_all.deb"*.
+MySQL 5.7 버전은 우분투 버전 16.04 이상은 추가 패키지설치없이 진행되기 때문에 “apt-get install mysql-server”라는 명령어만으로 설치 가능하다. 14.04 버전 우분투 버전은 MySQL 5.7버전 설치를 위해 deb파일를 서버로부터 직접 다운받아 패키지설치리스트에 추가해야 한다. “wget http://dev.mysql.com/get/mysql-apt-config_0.6.0-1_all.deb” 다음과 같은 명령어를 통해 다운로드한다. 
 <br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845608-18c60380-ce17-11e8-8124-ec7ca677a21d.jpg"></br>
-Figure 11 Downloaded MySQL deb file Installation
+Figure 11 MySQL deb 파일 설치 및 다운로드
 </div><br/><br/>
 
 
-The downloaded deb file is installed by using "dpkg" command. For the next step, select MySQL Server (mysql-5.7) in the Select MySQL Version screen, then select Apply to proceed.<br/>
+다운받은 deb파일을 “dpkg” 명령어를 사용하여 설치합니다. 명령어를 입력하면 설치하려는 MySQL을 선택하는 화면이 나옵니다. MySQL Server(mysql-5.7)를 선택하고 ENTER를 눌러 5.7버전 선택한 후, Apply를 선택하여 ENTER을 누른다. 
+<br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845824-1617de00-ce18-11e8-8de6-86c098700314.jpg"></br>
-Figure 12 MySQL installation procedures
+Figure 12 MySQL 설치 과정
 </div><br/><br/>
 
-Updating the installation package list can be done by typing "sudo apt-get update" command. And type "sudo apt-get install mysql-server". The root password will be displayed when you proceed the installation. This password is necessary for interworking with Mobius in the future, so you must remember to set the password.<br/>
+*“sudo apt-get update”* 명령어를 통해 설치패키지리스트를 최신화한 후 *“sudo apt-get install mysql-server”* 입력하여 설치를 진행한다. 설치 진행중에 루트 암호를 설정해야하는 화면이 나온다. 이 암호는 추후에 Mobius와 연동을 위해 필요한 암호이기 때문에 꼭 기억 할 수 있는 암호로 설정해야한다.
+<br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845853-36479d00-ce18-11e8-9ba7-18fe260fcb5d.jpg"></br>
-Figure 13 Check MySQL version
+Figure 13 MySQL 버전 확인
 </div><br/><br/>
 
-You can check whether the version of MySQL installed is version 5.7 or not by using *"mysql -version"* command.<br/>
+*“mysql –version”* 명령어를 통해 설치된 mysql 버전이 5.7버전인지 확인을 할 수 있다.
+<br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845929-7d359280-ce18-11e8-8f37-db49da2b79ff.jpg"></br>
-Figure 14 Check the execution MySQL</div><br/><br/>
+Figure 14 MySQL 실행 확인 </div><br/><br/>
 
-MySQL will run automatically when the installation is complete. However, you can check the execution of MySQL by typing the command *"sudo service mysql status"*.
+mysql 설치가 완료되면 mysql은 자동으로 실행이 된다. 하지만 실행이 정상으로 되고 있는지 확인을 위해 *“sudo service mysql status”* 를 입력하여 확인한다.
 <br/>
-
-By this, we have installed MySQL successfully and then we have to configure the MySQL in terms of creation of a database for Mobius. In [OCEAN alliance](http://developers.iotocean.org/) website download page, the MySQL database file can be downloaded to use. How to download and import the file will be explained later.
-</br>
-
 
 ### 2.2.2. MQTT Server Installation </br>
 Mobius enables IoT devices to communicate with MQTT server through MQTT protocol. To use this function, an MQTT broker needs to be installed. We recommend using open source MQTT broker Mosquitto server. Note: MQTT protocol can optionally support, if users are not implement MQTT functionalities, “installation of MQTT server” step can be ignored. In addition, the installation process requires installing the version of MQTT supported by Linux.
