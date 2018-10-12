@@ -135,7 +135,10 @@ Figure 9 MySQL Introduction
 Mobius server platform stores the data uploaded from devices into MySQL database. MySQL is an open source RDBMS and the installation procedures are introduced as follows:
 </br>
 
-
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845450-83c30a80-ce16-11e8-966d-0d37a741f219.jpg"></br>
+Figure 10 Download MySQL deb File
+</div>
 
 
 
