@@ -195,118 +195,118 @@ Figure 14 MySQL 실행 확인 </div><br/><br/>
 mysql 설치가 완료되면 mysql은 자동으로 실행이 된다. 하지만 실행이 정상으로 되고 있는지 확인을 위해 *“sudo service mysql status”* 를 입력하여 확인한다.
 <br/>
 
-### 2.2.2. MQTT Server Installation </br>
-Mobius enables IoT devices to communicate with MQTT server through MQTT protocol. To use this function, an MQTT broker needs to be installed. We recommend using open source MQTT broker Mosquitto server. Note: MQTT protocol can optionally support, if users are not implement MQTT functionalities, “installation of MQTT server” step can be ignored. In addition, the installation process requires installing the version of MQTT supported by Linux.
+### 2.2.2. MQTT 서버 설치 </br>
+Mobius Platform은 디바이스와의 통신을 위해 MQTT 프로토콜을 지원하고 있으며 이를 위해서 오픈소스로 제공되는 MQTT broker Mosquitto 서버를 설치한다.
+<br/><br/>
+http://mosquitto.org
+<br/><br/>
+위의 사이트에서 버전을 확인 할 수 있으며 만약 MQTT를 지원하지 않는다면 설치를 하지 않아도 무방하다. 현재 Linux버전에서 지원하는 MQTT 버전으로 설치하면 된다.
 <br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846070-22e90180-ce19-11e8-90a5-e53b3032dee1.jpg"></br>
-Figure 15 Mosquitto Introduction
+Figure 15 Mosquitto 소개
 </div>
 <br/><br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846102-46ac4780-ce19-11e8-9bb3-0efe94d01d80.jpg"></br>
-Figure 16 Mosquitto installation
+Figure 16 Mosquitto 설치
 </div>
 <br/><br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846131-67749d00-ce19-11e8-8a99-09e006eefd98.jpg"></br>
-Figure 17 Mosquitto-clients installation
+Figure 17 Mosquitto-clients 설치
 </div>
 <br/><br/>
 
-Windows mosquitto can only be downloaded and installed from the homepage, but in Linux, mosquitto and mosquitto-clients must be installed separately.
-It is installed through the command *"sudo apt-get install mosquitto"* and *"sudo apt-get install mosquitto-clients"*.
+Windows mosquitto는 홈페이지에서 하나만 다운로드하여 설치하면 되지만 Linux에서는 mosquitto와 mosquitto-clients 두가지를 각각 설치해야한다. 먼저 mosquitto 서버는 *“sudo apt-get install mosquitto”* 명령어를 통해서 설치한다. 다음으로 mosquitto client는 *“sudo apt-get install mosquitto-clients”* 명령어를 통해 설치한다.
 <br/><br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846177-9ee34980-ce19-11e8-9602-358f29e899ae.jpg"></br>
-Figure 18 Check Mosquitto version
+Figure 18 Mosquitto 버전 확인
 </div>
 <br/><br/>
 
-Check the installed version of mosquito through the "mosquitto -v" command.
+설치된 mosquito 버전을 *“mosquitto -v”* 명령어를 통해 확인한다.
 <br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846214-c20df900-ce19-11e8-8e8d-e109476d283c.jpg"></br>
-Figure 19 Mosquitto broker test
+Figure 19 Mosquitto broker 테스트
 </div><br/><br/>
 
-After installed Mosquitto broker, we can test whether the Mosquitto broker works properly or not as follows: <br/>
-<br/>
-Step -1: Subscription test <br/>
-①    Open the Terminal Command and input command as below <br/>
-*mosquitto_sub -h localhost -t /mytopic/1* <br/>
-<br/>
-Step -2: Notification test <br/>
-②    Open the Terminal Command and input command as below <br/>
-*mosquitto_pub -h localhost -t /mytopic/1 -m "Hello MQTT test"*<br/>
-<br/>
-
-### 2.2.3. Node JS Installation <br/>
-
-Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. In contrast to multi-thread based servers, node.js operates on a single thread using non-blocking I/O calls and it allows to support tens of thousands of concurrent connections. With node.js, users don’t need to worry about the dead-locking of processes because almost no function in node.js directly performs I/O. So there is no locking problem at all and therefore, scalable systems can be reasonably developed through node.js.
+다음 과정을 통해 설치된 mosquitto를 동작테스트를 할 수 있다.
 <br/><br/>
-Node.js was originally written by developer Ryan Dahl in 2009 and distributed as an open source. Currently a diverse of modules developed from contributors are included such as covering file system I/O, networking, binary data (buffers), cryptography and data streams. <br/>
+mosquitto_sub.exe -h localhost -t /mytopic/1
+<br/>
+mosquitto_pub.exe -h localhost -t /mytopic/1 -m "Hello MQTT test"
+<br/>
+
+
+### 2.2.3. Node JS 설치 <br/>
+
+Node.js는 고성능의 비동기 IO (Async/Non-blocking IO)를 지원하는 single thread 기반  네트워크 서버이다. 2009년 Ryan Dahl에 의해 개발이 시작되었고 현재 수많은 지원 모듈을 가지고 있는 오픈 소스 프로젝트 중 하나이다. Node.js는 Google Chrome V8 엔진으로 개발되어 있고 Event 기반의 프로그래밍 모델로써 프로그래밍 언어로는 Java script를 사용한다. 근래에 들어서 많은 인터넷 기업들이 Node.js를 도입하고 있다. 
+<br/><br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846627-5cbb0780-ce1b-11e8-907e-e1a9a7595afe.jpg"></br>
-Figure 20 Node source homepage adds the apt repository
+Figure 20 apt repository 추가 
 </div>
 <br/>
 
-It is possible to install v6.x version through *"sudo apt-get install nodejs"* command, but we will install v8.x version here. Users of Ubuntu OS 16.04 version can proceed as shown in Figure 21. Since Ubuntu OS14.04 users cannot install Node.js v8.x directly from the package, the latest v8 LTS provided from the Node source homepage adds the apt repository through the *"curl –sL https://deb.nodesource.con/setup_8.x | sudo -E bash –"* command.
+*“sudo apt-get install nodejs”* 명령어를 통해 v6.x 버전을 설치하는 것도 가능하지만 여기에서는 v8.x 버전을 설치 할 것이다. v8.x은 패키지에서 바로 설치하는 것이 불가능하기 때문에 데비안과 우분투 운영체제의 바이너리 배포판 저장소 Node source홈페이지에서 제공 하는 최신 v8 LTS을 *“curl –sL https://deb.nodesource.con/setup_8.x | sudo -E bash –“* 명령어를 통해 apt 저장소를 추가한다. 
 <br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848167-56308e00-ce23-11e8-9ef1-063bff4ebe39.jpg"></br>
-Figure 21 Node js installation
+Figure 21 Node js 설치
 </div>
 <br/>
 
-When the apt repository is complete, it is installed via the "sudo apt-get install -y nodejs" command.<br/>
+*“sudo apt-get install –y nodejs”* 명령어를 통해 설치한다.
+<br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848195-80824b80-ce23-11e8-9958-0173c0bc1cab.jpg"></br>
-Figure 22 Check Node js version
+Figure 22 Node js 버전 확인
 </div>
 <br/>
-The last version of Node.js installed is checked thought the "node -v" command.<br/>
+ *“node –v”* 명령어를 통해 설치한 버전을 확인한다.
+<br/>
 
-## 2.3. Mobius Installation <br/>
+## 2.3. Mobius 설치 <br/>
 
-Mobius server platform is distributed with the source code package in OCEAN alliance website (http://www.iotocean.org) or the Mobius GitHub (https://github.com/IoTKETI/Mobius ).
-User can download the zipped package and configure the Mobius server in terms of communication port and CSE name etc.
+Mobius Platform은 GitHub를 통해 Mobius 서버 플랫폼 소스를 공개하고 있다. Mobius 서버 플랫폼 압축 파일을 다운로드 받은 후, 제공된 매뉴얼에 따라 Port 정보 등의 Configuration 정보를 설정한다.
 <br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848321-1918cb80-ce24-11e8-8cb8-c1132a1760c4.jpg"></br>
-Figure 23 Download Mobius from GitHub
+Figure 23 GitHub에서 Mobius 다운로드
 </div>
 <br/>
 
-After downloading, unzip the package and you will see the included folders and files as Figure 24. The roles of files are introduced in Table 1.
+다운로드한 파일을 적당한 곳에서 압축을 풀면 다음과 같이 node.js 버전의 Mobius 파일들을 볼 수 있다. Node.js는 별도의 컴파일 과정이 필요하지 않으므로 바로 압축을 푼 후 실행할 수 있다. 이전의 MySQL과 Node.js가 제대로 설치가 되어 있다면 Mobius에 사용된 node.js 모듈을 설치하면 별도의 작업없이 실행이 가능하다.
 <br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848358-46657980-ce24-11e8-9eb0-8b792b013aaf.jpg"></br>
-Figure 24 Unzipped Mobius server package files
+Figure 24 Mobius server package 파일 압축 해제
 </div>
 <br/>
 
-The unzipped node.js files can be directly executed without any additional compiling operation. But there are several node.js modules which are not yet installed. To install the required additional node.js modules, open a Linux terminal window and go to the directory where the unzipped package and run *npm install* command as shown as Figure 25.
+mobius.js가 Mobius의 메인 코드를 실행하는 파일이다. app.js는 대문 역할과 라우팅 역할을 수행하는 메인 코드이다. mobius 디렉토리에 있는 파일들이 실제 패킷을 처리하고 DB 엑세스와 응답을 수행하는 코드들이다. 현재는 추가적인 node.js 모듈들이 설치가 되어있지 않아 에러가 날 것이다. 다음과 같이 명령 프롬프트를 실행시키고 npm 툴을 이용해 필요한 모듈을 설치해야 한다. package.json 파일에 필요한 모듈 리스트를 가지고 있다.
 <br/>
 
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848376-6c8b1980-ce24-11e8-9d76-2d701a4cde0c.jpg"></br>
-Figure 25 Run *npm install* command to install additional node.js modules
+Figure 25 *npm install* 커맨드 실행 - 추가 node.js 모듈 설치
 </div>
 <br/>
 
-After running the *npm install* command, all additional required node.js modules will be generated and stored in node_modules folder. You can see there is a node_modules folder in the unzipped Mobius source folder as shown as Figure 26.
+위와 같이 *“npm install”* 을 입력하고 엔터를 치면 아래와 같이 필요한 모듈들이 설치가 된다. 만약 권한으로 오류가 발생하면 *“sudo npm install”* 로 설치한다.
 <br/>
 
 <div align="center">
