@@ -223,6 +223,7 @@ Figure 19 Mosquitto broker test
 </br>
 
 After installed Mosquitto broker, we can test whether the Mosquitto broker works properly or not as follows: <br/>
+<br/>
 Step -1: Subscription test <br/>
 ①	Open the Terminal Command and input command as below <br/>
 *mosquitto_sub -h localhost -t /mytopic/1* <br/>
