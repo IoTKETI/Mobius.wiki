@@ -236,6 +236,35 @@ Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js 
 <br/><br/>
 Node.js was originally written by developer Ryan Dahl in 2009 and distributed as an open source. Currently a diverse of modules developed from contributors are included such as covering file system I/O, networking, binary data (buffers), cryptography and data streams. <br/>
 
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46846627-5cbb0780-ce1b-11e8-907e-e1a9a7595afe.jpg"></br>
+Figure 20 Node source homepage adds the apt repository
+</div>
+<br/>
+
+It is possible to install v6.x version through *"sudo apt-get install nodejs"* command, but we will install v8.x version here. Users of Ubuntu OS 16.04 version can proceed as shown in Figure 21. Since Ubuntu OS14.04 users cannot install Node.js v8.x directly from the package, the latest v8 LTS provided from the Node source homepage adds the apt repository through the *"curl –sL https://deb.nodesource.con/setup_8.x | sudo -E bash –"* command.
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848167-56308e00-ce23-11e8-9ef1-063bff4ebe39.jpg"></br>
+Figure 21 Node js installation
+</div>
+<br/>
+
+When the apt repository is complete, it is installed via the "sudo apt-get install -y nodejs" command.<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848195-80824b80-ce23-11e8-9958-0173c0bc1cab.jpg"></br>
+Figure 22 Check Node js version
+</div>
+<br/>
+The last version of Node.js installed is checked thought the "node -v" command.<br/>
+
+## 2.3. Mobius Installation <br/>
+
+Mobius server platform is distributed with the source code package in OCEAN alliance website (http://www.iotocean.org) or the Mobius GitHub (https://github.com/IoTKETI/Mobius ).
+User can download the zipped package and configure the Mobius server in terms of communication port and CSE name etc.
+<br/>
 
 
 
