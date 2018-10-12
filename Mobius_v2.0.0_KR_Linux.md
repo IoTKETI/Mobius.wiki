@@ -392,5 +392,13 @@ Figure 31 * "node mobius.js" * 명령어를 통한 Mobius 서버 플랫폼 구�
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46859528-efbe6680-ce48-11e8-835c-2ffe9db1f224.jpg"></br>
 Figure 32 추가 설정 변경
 </div>
-<br/>
+<br/><br/>
+
+mobius.js 서버의 정보 설정<br/><br/>
+o	usecsetype: 서버 타입, Mobius는 IN-CSE로써 ‘in’으로 입력되어야 한다.<br/>
+o	usecsebase: Mobius에 대한 CSEBase 이름을 나타낸다. 디폴트로 mobius-yt로 되어 있다.<br/>
+o	usecseid: Mobius에 대한 cseid를 입력한다. cseid는 ‘/’로 시작하여야 하며, 디폴트로 csebase 이름 앞에 ‘/’를 붙여서 사용한다.<br/>
+o	usedbhost: DB 서버 주소, 디폴트로 localhost를 사용한다.<br/>
+o	usemqttbroker: mqtt broker 호스트 주소, 디폴트로 localhost를 사용한다.<br/><br/>
+
 
