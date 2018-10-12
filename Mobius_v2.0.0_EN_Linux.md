@@ -143,7 +143,9 @@ Figure 10 Download MySQL deb File
 </br>
 Different versions of MySQL are provided for downloading at below link: 
 http://dev.mysql.com/downloads/mysql.
-MySQL 5.7 version can be installed with "sudo apt-get install mysql-server" command because Ubuntu version 16.04 or later is done without installing any additional package. Version 14.04 of Ubuntu requires that you download the deb file directly from the server and add it to the package installation list for MySQL 5.7 installation. The download will proceed through "wget http://dev.mysql.com/get/mysql-apt-config_0.6.0-1_all.deb". </br>
+
+MySQL 5.7 version can be installed with *"sudo apt-get install mysql-server"* command because Ubuntu version 16.04 or later is done without installing any additional package. Version 14.04 of Ubuntu requires that you download the deb file directly from the server and add it to the package installation list for MySQL 5.7 installation. The download will proceed through *"wget http://dev.mysql.com/get/mysql-apt-config_0.6.0-1_all.deb"*.
+</br>
 
 
 
