@@ -120,7 +120,7 @@ Mobius Yellow Turtle server platform deploys MySQL DBMS as a database so MySQL i
 </br>
 
 <div align="center">
-<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46844973-4e1d2200-ce14-11e8-9166-0a9fab3b8b63.gif"></br>
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845033-8a508280-ce14-11e8-93cc-e3bdc724e41e.jpg"></br>
 Figure 8 Mobius server installation procedures
 </div>
 
