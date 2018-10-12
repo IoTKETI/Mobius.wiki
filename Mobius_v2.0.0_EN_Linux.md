@@ -72,7 +72,8 @@ The figure below shows the Mobius Node JS source directory. For the detailed fun
 </br>
 
 <div align="center">
-<img width="400" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46843744-27102180-ce0f-11e8-8712-b5d1f7346566.GIF"></br></br>
+<img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46843744-27102180-ce0f-11e8-8712-b5d1f7346566.GIF"></br>
+
 Figure 7 Mobius Node JS source code directory
 </div>
 </br>
