@@ -266,6 +266,41 @@ Mobius server platform is distributed with the source code package in OCEAN alli
 User can download the zipped package and configure the Mobius server in terms of communication port and CSE name etc.
 <br/>
 
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848321-1918cb80-ce24-11e8-8cb8-c1132a1760c4.jpg"></br>
+Figure 23 Download Mobius from GitHub
+</div>
+<br/>
+
+After downloading, unzip the package and you will see the included folders and files as Figure 24. The roles of files are introduced in Table 1.
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848358-46657980-ce24-11e8-9eb0-8b792b013aaf.jpg"></br>
+Figure 24 Unzipped Mobius server package files
+</div>
+<br/>
+
+The unzipped node.js files can be directly executed without any additional compiling operation. But there are several node.js modules which are not yet installed. To install the required additional node.js modules, open a Linux terminal window and go to the directory where the unzipped package and run *npm install* command as shown as Figure 25.
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848376-6c8b1980-ce24-11e8-9d76-2d701a4cde0c.jpg"></br>
+Figure 25 Run *npm install* command to install additional node.js modules
+</div>
+<br/>
+
+After running the *npm install* command, all additional required node.js modules will be generated and stored in node_modules folder. You can see there is a node_modules folder in the unzipped Mobius source folder as shown as Figure 26. 
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848401-92182300-ce24-11e8-9072-a00c4d282735.jpg"></br>
+Figure 26 A node_modules folder created in unzipped source folder
+</div>
+<br/>
+
+By this, we have installed all required software and modules to run Mobius server. Users can run node mobius.js on the command line to activate the Mobius server. The installation of Mobius server is almost done and only a few configurations are left.
+<br/>
 
 
 
