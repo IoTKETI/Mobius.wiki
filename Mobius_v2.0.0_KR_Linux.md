@@ -364,7 +364,18 @@ Mobius 서버 설치까지 정상적으로 설치된 후 Mobius를 구동하기 
 
 ## 3.1. 환경설정 </br>
 
-A configuration file *conf.json* is included in the unzipped folder of Mobius package. User can customize the communication port *csebaseport* for CSEBase which is the root of all resources to be created in the hierarchical structure in Mobius server, and the MySQL database connection password *dbpass* as shown in Figure 27. These configurations are required to guarantee that the Mobius server is accessible from the CSEBase port and MySQL database with the configured password. In addition, there are configuration data included in *mobius.js* module file as shown in Figure 28.
+Mobius의 환경 설정은 conf.json 파일을 통해 설정을 변경할 수 있다. 
+<br/>
+
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46859339-7161c480-ce48-11e8-9f34-3af998df8b6e.JPG"></br>
+Figure 30 Mobius 구동 시 필요한 설정
+</div>
+<br/>
+
+Mobius 구동 시 필요한 설정은 위와 같이 Mobius가 오픈하는 포트 번호와 환경구축 시 설치한 MySQL 데이터베이스 접근 암호를 설정해줘야 한다.
+<br/><br/>
+위의 정보를 구축하고자 하는 설정 정보로 업데이트를 한 후 아래와 같이 설치된 폴더에서 “node mobius.js” 명령어를 실행하여 Mobius 서버 플랫폼을 구동할 수 있다.
 <br/>
 
 <div align="center">
