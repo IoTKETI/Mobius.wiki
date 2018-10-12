@@ -82,6 +82,8 @@ Figure 7 Mobius Node JS source code directory
 Table 1 Function Reference Table for Node JS Files
 </div>
 
-|  <center>Header1</center> |  <center>Header2</center> |
+|  <center>Source File</center> |  <center>Role and Function</center> |
 |:--------|:--------|
-|**cell 1x1** | <center>cell 1x2 </center> |
+|mobius.js | This file initiates Mobius server and helps loading main Node JS files. 
+It also contains configuration parameters for Mobius server such as defaultbodytype indicating the serialization, usecsetype indicating CSE type (either IN-CSE, MN-CSE or ASN-CSE), usecsebase indicating CSEBase name, usecseid indicating CSEID, usedbhost indicating the host address, and usedbpass indicating the password for MySQL etc. Users can modify those configuration parameters. 
+ |
