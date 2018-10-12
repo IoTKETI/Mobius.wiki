@@ -299,7 +299,7 @@ Figure 23 GitHub에서 Mobius 다운로드
 <br/>
 
 <div align="center">
-<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848358-46657980-ce24-11e8-9eb0-8b792b013aaf.jpg"></br>
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46858704-dcaa9700-ce46-11e8-9d59-cc3d48c070ec.jpg"></br>
 Figure 24 Mobius server package 파일 압축 해제
 </div>
 <br/>
@@ -308,7 +308,7 @@ mobius.js가 Mobius의 메인 코드를 실행하는 파일이다. app.js는 대
 <br/>
 
 <div align="center">
-<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848376-6c8b1980-ce24-11e8-9d76-2d701a4cde0c.jpg"></br>
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46858711-de745a80-ce46-11e8-92f5-d0ba1fbd3c95.jpg"></br>
 Figure 25 *npm install* 커맨드 실행 - 추가 node.js 모듈 설치
 </div>
 <br/>
@@ -317,7 +317,7 @@ Figure 25 *npm install* 커맨드 실행 - 추가 node.js 모듈 설치
 <br/>
 
 <div align="center">
-<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46848401-92182300-ce24-11e8-9072-a00c4d282735.jpg"></br>
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46858715-e03e1e00-ce46-11e8-8f9b-0ddeab8de873.jpg"></br>
 Figure 26 압축 해제한 소스 폴더에 생성된 node_modules 폴더
 </div>
 <br/><br/>
