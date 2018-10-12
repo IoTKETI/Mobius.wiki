@@ -10,7 +10,6 @@ Figure 1 oneM2M complied Mobius platform architecture
 </div>
 
 </br>
-
 Mobius platform provides a series of REST APIs for protocol HTTP, MQTT, CoAP and WebSocket to connect IoT devices together and implements interaction between each other through Mobius as shown as Figure 2. APIs for the creation and retrieval of oneM2M resources are also provided to simplify the procedures of data management. </br>
 
 <div align="center">
@@ -33,8 +32,6 @@ Figure 3 Mobius platform components
 The IoT server platform can be implemented using diverse programming languages and the Mobius server platform is developed using Node JS. In addition, Mobius server platform uses Node JS express modules which provides diverse modules for developers including HTTP, XML etc. instead of Node JS express framework.
 The Mobius server platform is compliant to oneM2M standards and supports HTTP, CoAP, MQTT and WebSocket bindings specified in oneM2M standards. The Mobius server platform implements oneM2M Infrastructure Node Common Services Entity (IN-CSE) with structured resource architectures and provides IoT services through RESTful APIs. The Mobius server platform uses MySQL DBMS for resources storage. </br>
 
-# 
-## 
 ### 1.2.2. Mobius Platform Functionalities </br>
 
 Mobius Platform works as the middle bridge to enable the communications and interactions between IoT devices and IoT applications as follows:
