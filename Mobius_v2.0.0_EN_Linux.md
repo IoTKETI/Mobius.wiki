@@ -5,10 +5,11 @@
 
 Mobius platform is a oneM2M compliant IoT server platform designed to offer diverse IoT services and functionalities such as smart devices control and management, and user management etc. Users can experience the IoT services through user IoT applications. Figure 1 shows the architecture of Mobius platform structured with oneM2M entities and reference points through which any two entities can communicate with each other. </br>
 
-<caption align="bottom">{{ include.description }}</caption>
 <div align="center">
 <img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46842646-af8bc380-ce09-11e8-97bc-705c65c43304.gif"></br>
+Figure 1 oneM2M complied Mobius platform architecture
 </div>
+
 
 
 
