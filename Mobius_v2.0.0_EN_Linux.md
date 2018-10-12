@@ -1,7 +1,6 @@
 *Installation Guide for Mobius_v2.0.0 with Linux (English)*
-# Mobius Server Platform Installation
-
-## Introduction </br>
+# 1. Mobius
+## 1.1. Introduction </br>
 
 Mobius platform is a oneM2M compliant IoT server platform designed to offer diverse IoT services and functionalities such as smart devices control and management, and user management etc. Users can experience the IoT services through user IoT applications. Figure 1 shows the architecture of Mobius platform structured with oneM2M entities and reference points through which any two entities can communicate with each other. </br>
 
