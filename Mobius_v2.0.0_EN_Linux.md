@@ -124,4 +124,5 @@ Mobius Yellow Turtle server platform deploys MySQL DBMS as a database so MySQL i
 Figure 8 Mobius server installation procedures
 </div>
 
-
+## 2.2.	Pre-requisites Installation (Linux) </br>
+### 2.2.1. MySQL Installation
