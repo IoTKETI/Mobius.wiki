@@ -90,11 +90,28 @@ Table 1 Function Reference Table for Node JS Files
 |**mobius/responder.js** |It is responsible for handling the response process. It receives processing results from app.js and resource.js modules and generates responses from the processing results following the format requested by originator either XML or JSON serialization. |
 |**mobius/db_action.js** | This file contains parameters used to connect and access to the database and parameters for returning response results from the database. |
 |**mobius/sql_action.js** | This file contains functions to receive data and parameters required for a series of database operations and functions to call db_action.js module to return data from database. |
-|**.js** |  |
-|**.js** |  |
-|**.js** |  |
-
-
+|**mobius/sgn.js** | This module file is responsible for checking the existence of <subscription> child resource under the requested target resource. If it exists, the module checks the event type and retrieves the field value of attribute notificationUril. Then it generates and sends a notification message to the address indicated by field value of attribute notificationUril.  |
+|**mobius/security.js** | This file contains functions to check the access privileges of originators for a requested resource when the resource applies with <accessControlPolicy> resource. 
+The originator ID is abstracted from request header field of X-M2M-Origin. The process checks the access right of current originator ID to a target resource and responds with ACESS_DENIED error when the originator ID has no privileges to access to the resource. |
+|**mobius/fopt.js** | This file contains function to handle operations target to <fanOutPoint> virtual resource of a <group> resource. It transmits operation request to all group members contained in <group> resource and aggregates responses from all group members into an aggregated response. |
+|**mobius/ts_agent.js** | This file contains functions to manage <timeSeriesInstance> resource. It monitors the missing data in the <timeSeriesInstance> resource and then stores the missing data. |
+|**pxymqtt.js** | This file contains functions implementing mqtt proxying function to handle mqtt protocol messages with http protocol module as following procedures: ①	It creates a oneM2M mqtt topic with configuration information of Mobius server and then subscribe to the topic to receive mqtt requests targeted to this topic later; ②	 Whenever receiving mqtt protocol messages, it generates and sends a http request wrapping mqtt request message to Mobius server and waits for http response from Mobius server. It then abstracts http response and generates a mqtt response message correspondingly. ③	It responds with mqtt protocol message. |
+|**pxy_coap.js** | This file contains functions implementing coap proxying function to handle coap protocol messages with http protocol module. |
+|**pxy_ws.js** | This file contains functions implementing websocket proxying function to handle websocket protocol messages with http protocol module. |
+|**mobius/acp.js** | It contains functions to parse accessControlPolicy request. The accessControlPolicy resource is used to manage the access control privileges to resources that apply with access control policy |
+|**mobius/ae.js** | It contains functions to parse AE request |
+|**mobius/cb.js** | It contains functions to parse CSEBase request. The CSEBase resource contains configuration information of Mobius server |
+|**mobius/cin.js** | It contains functions to parse contentInstance request  |
+|**mobius/cnt.js** | It contains functions to parse container request |
+|**mobius/csr.js** | It contains functions to parse remoteCSE request |
+|**mobius/grp.js** | It contains functions to parse group request |
+|**mobius/lcp.js** | It contains functions to parse locationPolicy request |
+|**mobius/mms.js** | It contains functions to parse multimediaSession request |
+|**mobius/mn.js** | It contains functions to register this CSE to the other CSE. |
+|**mobius/sd.js** | It contains functions to parse semanticDescriptor request |
+|**mobius/sub.js** | It contains functions to parse subscription request. |
+|**mobius/ts.js** | It contains functions to parse timeSeries request. |
+|**mobius/tsi.js** | It contains functions to parse timeSeriesInstance request. |
 
 
 
