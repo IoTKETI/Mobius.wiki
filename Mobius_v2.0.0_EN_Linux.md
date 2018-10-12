@@ -170,6 +170,16 @@ Figure 13 Check MySQL version
 
 You can check whether the version of MySQL installed is version 5.7 or not by using *"mysql -version"* command.</br>
 
+<div align="center">
+<img width="800" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/46845929-7d359280-ce18-11e8-8f37-db49da2b79ff.jpg"></br>
+Figure 14 Check the execution MySQL
+</div></br>
+
+MySQL will run automatically when the installation is complete. However, you can check the execution of MySQL by typing the command* "sudo service mysql status"*.
+</br>
+
+By this, we have installed MySQL successfully and then we have to configure the MySQL in terms of creation of a database for Mobius. In OCEAN alliance website download page, the MySQL database file can be downloaded to use. How to download and import the file will be explained later.</br>
+
 
 
 
