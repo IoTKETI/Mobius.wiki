@@ -39,6 +39,7 @@ Mobius platform is a oneM2M compliant IoT server platform designed to offer dive
 
 Mobius server platform stores the data uploaded from devices into MySQL database. MySQL is an open source RDBMS and the installation procedures are introduced as follows:
 
+<caption align="bottom">{{ include.description }}</caption>
 <img width="600" alt="2018-02-14 16:53" src="https://user-images.githubusercontent.com/29790334/36193173-2a19867e-11a8-11e8-9964-ae686be9e704.png"></br>
 
 Different versions of MySQL are provided for downloading at below link: </br>
